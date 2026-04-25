@@ -36,8 +36,8 @@ public class Card : MonoBehaviour
 
     [Header("对象池")]
     private GameObject ParentObject;
-    [HideInInspector]public ObjectPool<GameObject> plantPool;
-    public GameObject plantPrefab;
+    [HideInInspector]public ObjectPool<GameObject> object_pool;
+    public GameObject object_Prefab;
 
     [Header("监听")]
     public VoidEventSO GameSceneLoadEventSO;
@@ -106,10 +106,10 @@ public class Card : MonoBehaviour
     }
     public void GameStartPlay()
     {
-        if (plantPool != null)
+        if (object_pool != null)
         {
-            plantPool.Clear();
-            plantPool = null;
+            object_pool.Clear();
+            object_pool = null;
         }
         if (ParentObject != null)
         {
@@ -122,11 +122,11 @@ public class Card : MonoBehaviour
         joinCooling = true;
         cardType_1 = CardType_1.Loading;
         cardType_2 = CardType_2.NotForPurChase;
-        plantPool = new ObjectPool<GameObject>(
-            createFunc: CreatePlant,
-            actionOnGet: OnGetPlant,
-            actionOnRelease: OnReleasePlant,
-            actionOnDestroy: OnDestroyPlant,
+        object_pool = new ObjectPool<GameObject>(
+            createFunc: CreateObject,
+            actionOnGet: OnGetObejct,
+            actionOnRelease: OnReleaseObject,
+            actionOnDestroy: OnDestroyObect,
             collectionCheck: true,
             defaultCapacity: 10,
             maxSize: 50
@@ -184,7 +184,7 @@ public class Card : MonoBehaviour
         }
         else if (gameState == GameState.Playing)
         {
-            if (MouseManager.instance.plant != null)
+            if (MouseManager.instance.@object != null)
             {
                 //如果此时鼠标上已经有植物了，就不允许再点击卡牌了
                 return;
@@ -192,56 +192,74 @@ public class Card : MonoBehaviour
 
             if (cardType_1 == CardType_1.LoadComplete && cardType_2 == CardType_2.CanPurChase)
             {
+                GameObject @object = object_pool.Get();
 
-                MouseManager.instance.plant = plantPool.Get();
+                MouseManager.instance.@object = @object;
                 MouseManager.instance.card = this;
                 OnMouseClick.RaiseEvent();
 
-                var plantComp = MouseManager.instance.plant.GetComponent<Plant>();
-                if (plantComp != null)
+                
+                var object_Comp = @object.GetComponent<Plant>();
+                if (object_Comp != null)
                 {
-                    plantComp.card = this;
-                    plantComp.SetStart();
+                    object_Comp.card = this;
+                    object_Comp.SetStart();
                 }
                 else
                 {
                     Debug.LogError("Plant prefab 上没有挂 Plant 组件");
                 }
-                //识别对应的plants种类，从对象池中得到一个新的对象，放在鼠标位置，跟随鼠标移动
+                
             }
         }
     }
     
-
-
-    private GameObject CreatePlant()
+    public GameObject GetCardObject()
     {
-        var plant = Instantiate(plantPrefab, ParentObject.transform);
+        GameObject @object = object_pool.Get();
+
+        var object_Comp = @object.GetComponent<Plant>();
+        if (object_Comp != null)
+        {
+            object_Comp.card = this;
+            object_Comp.SetStart();
+        }
+        else
+        {
+            Debug.LogError("Plant prefab 上没有挂 Plant 组件");
+        }
+        return @object;
+    }
+
+
+    private GameObject CreateObject()
+    {
+        var @object = Instantiate(object_Prefab, ParentObject.transform);
 
         //目的是为了让plant可以访问到对应的card组件
-        var plantComp = plant.GetComponent<Plant>();
-        if (plantComp != null)
+        var object_Comp = @object.GetComponent<Plant>();
+        if (object_Comp != null)
         {
-            plantComp.card = this;
+            object_Comp.card = this;
         }
         
 
-        return plant;
+        return @object;
     }
-    private void OnGetPlant(GameObject plant)
+    private void OnGetObejct(GameObject @object)
     {
-        plant.SetActive(true);
+        @object.SetActive(true);
         //设置植物位置等
         
     }
-    private void OnReleasePlant(GameObject plant)
+    private void OnReleaseObject(GameObject @object)
     {
-        plant.SetActive(false);
+        @object.SetActive(false);
         //重置植物状态等
     }
-    private void OnDestroyPlant(GameObject plant)
+    private void OnDestroyObect(GameObject @object)
     {
-        Destroy(plant);
+        Destroy(@object);
     }
 }
 

@@ -31,8 +31,8 @@ public abstract class Plant : MonoBehaviour, Row
 
         isDead = true;
         isPlaced = false;
-        MouseManager.instance.arr[y, x] = 0;
-        card.plantPool.Release(gameObject);
+        Coordinate.instance.arr[y, x] = 0;
+        card.object_pool.Release(gameObject);
 
     }   
     public virtual void SetStart()

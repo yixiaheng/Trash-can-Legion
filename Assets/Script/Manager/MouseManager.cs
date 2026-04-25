@@ -11,9 +11,9 @@ public class MouseManager : MonoBehaviour
     public Tilemap tilemap;
 
     private PlayerInput playerInput;
-    public GameObject plant;
+    public GameObject @object;
     public Card card;
-    private bool MouseBind;//鼠标上是否绑定了植物
+    private bool MouseBind;//鼠标上是否绑定了对象
 
     [Header("广播")]
     public IntEventSO XQChange;
@@ -23,10 +23,6 @@ public class MouseManager : MonoBehaviour
     public VoidEventSO GameSceneLoadEventSO;
     
     
-
-
-    [HideInInspector]
-    public int[,] arr = new int[5, 10];
     private void Awake()
     {
         if(instance == null)
@@ -43,16 +39,7 @@ public class MouseManager : MonoBehaviour
     {
       
     }
-    private void GameSceneLoad()
-    {
-        for (int i = 0; i < 5; i++)
-        {
-            for (int j = 0; j < 10; j++)
-            {
-                arr[i, j] = 0;
-            }
-        }
-    }
+    
     private void OnEnable()
     {
         playerInput.Enable();
@@ -60,7 +47,7 @@ public class MouseManager : MonoBehaviour
         playerInput.Mouse.RightButton.performed += OnClickMouseRight;
 
         OnMouseClick.OnEventRaised += MouseClick;
-        GameSceneLoadEventSO.OnEventRaised += GameSceneLoad;
+        
     }
     private void OnDisable()
     {
@@ -69,7 +56,7 @@ public class MouseManager : MonoBehaviour
         playerInput.Mouse.RightButton.performed -= OnClickMouseRight;
 
         OnMouseClick.OnEventRaised -= MouseClick;
-        GameSceneLoadEventSO.OnEventRaised -= GameSceneLoad;
+        
     }
     private void Update()
     {
@@ -85,9 +72,9 @@ public class MouseManager : MonoBehaviour
     }
     private void CheckMouseDown()
     {   
-        if(plant == null)
+        if(@object == null)
         {
-            Debug.Log("plant没有成功绑定");
+            Debug.Log("对象没有成功绑定");
             return;
         }
 
@@ -95,24 +82,23 @@ public class MouseManager : MonoBehaviour
         Vector2 screenPosition = mouse.position.ReadValue();
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, 0f));
         worldPos.z = 0;
-        plant.transform.position = worldPos;
+        @object.transform.position = worldPos;
     }
 
     private void OnClickMouseRight(InputAction.CallbackContext context)
     {
         if (MouseBind == false) return;
-        if (plant == null) return;
+        if (@object == null) return;
 
-        card.plantPool.Release(plant);
+        card.object_pool.Release(@object);
         MouseBind = false;
-        plant = null;
+        @object = null;
     }
 
     private void OnClickMouseLeft(InputAction.CallbackContext context)
     {
-        
-        //如果当前鼠标有植物绑定
-        if (MouseBind == true && plant != null)
+        //如果当前鼠标有对象绑定
+        if (MouseBind == true && @object != null)
         {
             var mouse = Mouse.current;
             Vector2 screenPosition = mouse.position.ReadValue();//鼠标在屏幕的坐标
@@ -128,14 +114,14 @@ public class MouseManager : MonoBehaviour
             if (x >= 0 && x < 10 && y >= 0 && y < 5)
             {
                 // arr uses [y, x]
-                if (arr[y, x] == 0)
+                if (Coordinate.instance.arr[y, x] == 0)
                 {
                     if (card == null)
                     {
                         Debug.Log("没有绑定Card");
                         return;
                     }
-                    if (plant == null)
+                    if (@object == null)
                     {
                         Debug.Log("plant为空");
                         return;
@@ -143,7 +129,7 @@ public class MouseManager : MonoBehaviour
 
 
                     //把植物放置在该处
-                    arr[y, x] = 1;
+                    Coordinate.instance.arr[y, x] = 1;
                     XQChange.RaiseEvent(-card.needXQ);
 
                     //把card的冷却更新
@@ -155,24 +141,24 @@ public class MouseManager : MonoBehaviour
                     //获取格子大小，坐标
                     Vector3 size = tilemap.layoutGrid.cellSize;
                     Vector3 center = tilemap.GetCellCenterWorld(cellPosition);//网格坐标转变成标准世界坐标
-                    Vector3 plantPosition = center + new Vector3(0f, size.y * 0.3f, 0f);
+                    Vector3 objectPosition = center + new Vector3(0f, size.y * 0.3f, 0f);
 
-                    //位置放置，不在绑定鼠标，绑定的植物为努力了，把植物的isPlaced设置为true
-                    //并且让植物自身存储它的位置
-                    plant.transform.position = plantPosition;
+                    //位置放置，不在绑定鼠标，绑定的对象为努力了，把对象的isPlaced设置为true
+                    //并且让对象自身存储它的位置 
+                    @object.transform.position = objectPosition;
                     MouseBind = false;
 
-                    var plantComp = plant.GetComponent<Plant>();
-                    if (plantComp != null)
+                    var object_Comp = @object.GetComponent<Plant>();
+                    if (object_Comp != null)
                     {
-                        plantComp.BePlaced();
+                        object_Comp.BePlaced();
                         // store indices consistent with arr[y, x]
-                        plantComp.x = x;
-                        plantComp.y = y;
-                        plantComp.rowIndex = y;
+                        object_Comp.x = x;
+                        object_Comp.y = y;
+                        object_Comp.rowIndex = y;
                     }
 
-                    plant = null;
+                    @object = null;
                 }
                 else
                 {
@@ -200,6 +186,8 @@ public class MouseManager : MonoBehaviour
         }
     }
 
+
+    
 
 
     // 全局检测鼠标点击2D物体
