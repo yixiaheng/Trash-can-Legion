@@ -11,6 +11,7 @@ public class XingQiongManager : MonoBehaviour
     [Header("监听")]
     public IntEventSO XQChange;
     public VoidEventSO GameSceneLoadEventSO;
+    public VoidEventSO SceneOverEventSO;
 
     [Header("对象池")]
     public ObjectPool<GameObject> XQPool;
@@ -30,6 +31,38 @@ public class XingQiongManager : MonoBehaviour
             Destroy(gameObject);
         }
 
+        
+    }
+
+    public void SetStartXQ(int XQ)
+    {
+        xingQiong = XQ;
+        xiongQiongText.text = xingQiong.ToString();
+    }
+
+   
+
+    private void OnEnable()
+    {
+        XQChange.OnEventRaised += ChangeXQ;
+        GameSceneLoadEventSO.OnEventRaised += SetStart;
+        SceneOverEventSO.OnEventRaised += SceneOver;
+    }
+    private void OnDisable()
+    {
+        XQChange.OnEventRaised -= ChangeXQ;
+        GameSceneLoadEventSO.OnEventRaised -= SetStart;
+        SceneOverEventSO.OnEventRaised -= SceneOver;
+    }
+
+    private void ChangeXQ(int XQ)
+    {
+        xingQiong += XQ;
+        xiongQiongText.text = xingQiong.ToString();
+    }
+
+    private void SetStart()
+    {
         xqPoolParent = new GameObject("XQPool").transform;
 
         XQPool = new ObjectPool<GameObject>(
@@ -42,15 +75,25 @@ public class XingQiongManager : MonoBehaviour
             maxSize: 50
         );
 
-        //xingQiong = 100;
+        SetStartXQ(50);
     }
 
-    public void SetStartXQ(int XQ)
+    private void SceneOver()
     {
-        xingQiong = XQ;
+        xingQiong = 0;
         xiongQiongText.text = xingQiong.ToString();
+        if (XQPool != null)
+        {
+            XQPool.Clear();
+            XQPool = null;
+        }
+            
     }
-
+    private GameObject CreateXQ()
+    {
+        var xq = Instantiate(XQPerfab, xqPoolParent);
+        return xq;
+    }
     private void OnReleaseXQ(GameObject @object)
     {
         @object.SetActive(false);
@@ -67,31 +110,4 @@ public class XingQiongManager : MonoBehaviour
        @object.GetComponent<XQ>().ResetState();
     }
 
-    private GameObject CreateXQ()
-    {
-        var xq = Instantiate(XQPerfab, xqPoolParent);
-        return xq;
-    }
-
-    private void OnEnable()
-    {
-        XQChange.OnEventRaised += ChangeXQ;
-        GameSceneLoadEventSO.OnEventRaised += SetStartXQ;
-    }
-    private void OnDisable()
-    {
-        XQChange.OnEventRaised -= ChangeXQ;
-        GameSceneLoadEventSO.OnEventRaised -= SetStartXQ;
-    }
-
-    private void ChangeXQ(int XQ)
-    {
-        xingQiong += XQ;
-        xiongQiongText.text = xingQiong.ToString();
-    }
-
-    private void SetStartXQ()
-    {
-        SetStartXQ(50);
-    }
 }

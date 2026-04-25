@@ -19,7 +19,8 @@ public class SceneChange : MonoBehaviour
     public VoidEventSO GameSceneLoadEventSO;
     public VoidEventSO MenuSceneLoadEventSO;
     public VoidEventSO GameStartLoadingEventSO;
-
+    public VoidEventSO SceneOverEventSO;
+    
     [HideInInspector]
     public string currentScene;
     [Header("关卡进度")]
@@ -97,6 +98,8 @@ public class SceneChange : MonoBehaviour
         loadingPanel.SetActive(true);
         LoadingAnim.SetTrigger("SceneLoading"); //播放加载动画
 
+        SceneOverEventSO.RaiseEvent(); //广播场景结束事件   
+
         yield return new WaitForSecondsRealtime(0.1f);
 
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
@@ -119,7 +122,7 @@ public class SceneChange : MonoBehaviour
         {
             yield return null;
         }
-
+        
         currentScene = SceneManager.GetActiveScene().name;
         OnSceneChanged();
 

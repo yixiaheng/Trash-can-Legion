@@ -348,7 +348,8 @@ MonoBehaviour:
   gameState: 0
   cardType_1: 0
   cardType_2: 0
-  cardName: Dr_Ratio
+  perfabType: 1
+  cardID: 2
   cooling: 4
   joinCooling: 1
   needXQ: 0
@@ -357,11 +358,12 @@ MonoBehaviour:
   ListNumber: 0
   coolingTimer: 0
   isChoosed: 0
-  plantPrefab: {fileID: 631109796768785807, guid: 321daaadf8bc46542a42c2eed3ac0e0c, type: 3}
+  object_Prefab: {fileID: 5408244294333181414, guid: ea687b462478fe8409fd949c62ef56a9, type: 3}
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
   GamePlayEvent: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
   GameOverEvent: {fileID: 11400000, guid: ac801ff69a34e72478767f01406c2f64, type: 2}
   GameWinEventSO: {fileID: 11400000, guid: d1b8a2ca2954e7448bb778886f90a06d, type: 2}
+  SceneOverEventSO: {fileID: 11400000, guid: c5ebc7c25c9c95844847518e8175732a, type: 2}
   OnMouseClick: {fileID: 11400000, guid: 15f82aa3acd18684ca9fc46928d6a447, type: 2}
 --- !u!1 &3736086953058183684
 GameObject:

@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8fc86095fbfdda246843ee512e357bdc, type: 3}
-  m_Name: AfterCoordinateReview
+  m_Name: SceneOver
   m_EditorClassIdentifier: Assembly-CSharp::VoidEventSO

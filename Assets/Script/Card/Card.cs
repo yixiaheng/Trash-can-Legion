@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
-using System;
+using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine.Pool;
 public enum CardType_1
@@ -14,13 +14,34 @@ public enum CardType_2
     NotForPurChase
 }
 
+public enum PerfabType
+{
+    TB,
+    Plant
+}
+public enum CardID
+{
+    Pom,
+    Bronya,
+    Dr_Ratio,
+    Bryson_Baugus,
+
+    TB,
+    GlassTB
+}
+
 //1是冷却状态，2是购买状态
 public class Card : MonoBehaviour
 {
+    public static Dictionary<CardID, Card> cardDic = new Dictionary<CardID, Card>();
+
     [HideInInspector]public GameState gameState;
     [HideInInspector]public CardType_1 cardType_1;
     [HideInInspector]public  CardType_2 cardType_2;
-    public string cardName;
+
+    public PerfabType perfabType;
+    public CardID cardID;
+    
     public float cooling;
     [HideInInspector]public bool joinCooling;
     public int needXQ;
@@ -44,10 +65,13 @@ public class Card : MonoBehaviour
     public VoidEventSO GamePlayEvent;
     public VoidEventSO GameOverEvent;
     public VoidEventSO GameWinEventSO;
+    public VoidEventSO SceneOverEventSO;
 
     [Header("广播")]
    
     public VoidEventSO OnMouseClick;
+
+    
 
     private void OnEnable()
     {
@@ -55,6 +79,7 @@ public class Card : MonoBehaviour
         GamePlayEvent.OnEventRaised += GameStartPlay;
         GameOverEvent.OnEventRaised += SceneChangeEnd;
         GameWinEventSO.OnEventRaised += SceneChangeEnd;
+        SceneOverEventSO.OnEventRaised += SceneOver;
     }
     private void OnDisable()
     {
@@ -62,26 +87,15 @@ public class Card : MonoBehaviour
         GamePlayEvent.OnEventRaised -= GameStartPlay;
         GameOverEvent.OnEventRaised -= SceneChangeEnd;
         GameWinEventSO.OnEventRaised -= SceneChangeEnd;
+        SceneOverEventSO.OnEventRaised -= SceneOver;
     }
     protected void Awake()
     {
-        //coolingTimer = cooling;
-        //joinCooling = true;
-        //cardType_1 = CardType_1.Loading;
-        //cardType_2 = CardType_2.NotForPurChase;
-
-        //plantPool = new ObjectPool<GameObject>(
-        //    createFunc: CreatePlant,
-        //    actionOnGet: OnGetPlant,
-        //    actionOnRelease: OnReleasePlant,
-        //    actionOnDestroy: OnDestroyPlant,
-        //    collectionCheck: true,
-        //    defaultCapacity: 10,
-        //    maxSize: 50
-        //);
-
-        //因为Card不会销毁，所以用SceneChangeStart()，代替Awake,在SceneChange中调用
-        //确保进入新场景的时候都可以再次初始化
+       if(!cardDic.ContainsKey(cardID))
+       {
+           cardDic.Add(cardID, this);
+       }
+       
     }
     private void Update()
     {
@@ -106,6 +120,46 @@ public class Card : MonoBehaviour
     }
     public void GameStartPlay()
     {
+        //if (object_pool != null)
+        //{
+        //    object_pool.Clear();
+        //    object_pool = null;
+        //}
+        //if (ParentObject != null)
+        //{
+        //    Destroy(ParentObject);
+        //    ParentObject = null;
+        //}
+
+        gameState = GameState.Playing;
+        coolingTimer = cooling;
+        joinCooling = true;
+        cardType_1 = CardType_1.Loading;
+        cardType_2 = CardType_2.NotForPurChase;
+
+        if(object_pool == null)
+        {
+            object_pool = new ObjectPool<GameObject>(
+            createFunc: CreateObject,
+            actionOnGet: OnGetObejct,
+            actionOnRelease: OnReleaseObject,
+            actionOnDestroy: OnDestroyObect,
+            collectionCheck: true,
+            defaultCapacity: 10,
+            maxSize: 50
+            );
+        }
+        if(ParentObject == null)
+            ParentObject = new GameObject(cardID.ToString() + "Pool");
+
+    }
+    public void SceneChangeEnd()
+    {
+        gameState = GameState.GameOver;
+        
+    }
+    public void SceneOver()
+    {
         if (object_pool != null)
         {
             object_pool.Clear();
@@ -116,27 +170,6 @@ public class Card : MonoBehaviour
             Destroy(ParentObject);
             ParentObject = null;
         }
-
-        gameState = GameState.Playing;
-        coolingTimer = cooling;
-        joinCooling = true;
-        cardType_1 = CardType_1.Loading;
-        cardType_2 = CardType_2.NotForPurChase;
-        object_pool = new ObjectPool<GameObject>(
-            createFunc: CreateObject,
-            actionOnGet: OnGetObejct,
-            actionOnRelease: OnReleaseObject,
-            actionOnDestroy: OnDestroyObect,
-            collectionCheck: true,
-            defaultCapacity: 10,
-            maxSize: 50
-        );
-        ParentObject = new GameObject(cardName + "Pool");
-    }
-    public void SceneChangeEnd()
-    {
-        gameState = GameState.GameOver;
-        
     }
 
     //检测星琼是否满足条件
@@ -216,6 +249,21 @@ public class Card : MonoBehaviour
     
     public GameObject GetCardObject()
     {
+        if (object_pool == null)
+        {
+            object_pool = new ObjectPool<GameObject>(
+            createFunc: CreateObject,
+            actionOnGet: OnGetObejct,
+            actionOnRelease: OnReleaseObject,
+            actionOnDestroy: OnDestroyObect,
+            collectionCheck: true,
+            defaultCapacity: 10,
+            maxSize: 50
+            );
+        }
+        if (ParentObject == null)
+            ParentObject = new GameObject(cardID.ToString() + "Pool");
+
         GameObject @object = object_pool.Get();
 
         var object_Comp = @object.GetComponent<Plant>();

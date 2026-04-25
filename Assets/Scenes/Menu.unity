@@ -1358,6 +1358,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 88049580}
   m_CullTransparentMesh: 1
+--- !u!1 &90096034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 90096036}
+  - component: {fileID: 90096035}
+  m_Layer: 0
+  m_Name: CoordinateManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &90096035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90096034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27e48fbe5fe3a70429ffc03b0ea031a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Coordinate
+  GameSceneLoadEvent: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
+  AfterCoordinateInit: {fileID: 11400000, guid: 4fd682572327359449532a0dfb9feb06, type: 2}
+--- !u!4 &90096036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90096034}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.47871, y: -2.81684, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1425615227}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &96423910
 GameObject:
   m_ObjectHideFlags: 0
@@ -13985,6 +14031,7 @@ MonoBehaviour:
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
   MenuSceneLoadEventSO: {fileID: 11400000, guid: 4d19319367c2f9f46be61bb1a0163652, type: 2}
   GameStartLoadingEventSO: {fileID: 11400000, guid: 1845ea32ec33d834381607bf2fcc4b35, type: 2}
+  SceneOverEventSO: {fileID: 11400000, guid: c5ebc7c25c9c95844847518e8175732a, type: 2}
   currentScene: 
   GameProcessText: {fileID: 995133228}
   GameProcessScene: Game_1
@@ -14012,6 +14059,7 @@ Transform:
   - {fileID: 1588762331}
   - {fileID: 1683727751}
   - {fileID: 2072622261}
+  - {fileID: 90096036}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1426109875
@@ -15155,7 +15203,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseManager
   tilemap: {fileID: 0}
-  plant: {fileID: 0}
+  object: {fileID: 0}
   card: {fileID: 0}
   XQChange: {fileID: 11400000, guid: 172caa1fe88af694f9d667a91df80f00, type: 2}
   OnMouseClick: {fileID: 11400000, guid: 15f82aa3acd18684ca9fc46928d6a447, type: 2}
@@ -21324,10 +21372,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8628083894820116138, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
-      propertyPath: GameWinEventSO
-      value: 
-      objectReference: {fileID: 11400000, guid: d1b8a2ca2954e7448bb778886f90a06d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21372,14 +21416,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BronyaCard
       objectReference: {fileID: 0}
-    - target: {fileID: 3632742709820728451, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
-      propertyPath: plantPrefab
-      value: 
-      objectReference: {fileID: 8721218811357348728, guid: fdfcd09f2286d2742894bb812a5f1759, type: 3}
-    - target: {fileID: 3632742709820728451, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
-      propertyPath: GameWinEventSO
-      value: 
-      objectReference: {fileID: 11400000, guid: d1b8a2ca2954e7448bb778886f90a06d, type: 2}
     - target: {fileID: 7572500853061997172, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -21659,14 +21695,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dr_RatioCard
       objectReference: {fileID: 0}
-    - target: {fileID: 5861417645362526708, guid: d23918a127ff96745bcac4b32819c94b, type: 3}
-      propertyPath: plantPrefab
-      value: 
-      objectReference: {fileID: 5408244294333181414, guid: ea687b462478fe8409fd949c62ef56a9, type: 3}
-    - target: {fileID: 5861417645362526708, guid: d23918a127ff96745bcac4b32819c94b, type: 3}
-      propertyPath: GameWinEventSO
-      value: 
-      objectReference: {fileID: 11400000, guid: d1b8a2ca2954e7448bb778886f90a06d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

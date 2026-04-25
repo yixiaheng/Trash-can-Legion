@@ -1281,6 +1281,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 371305711}
   m_CullTransparentMesh: 1
+--- !u!1 &445975395
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 445975397}
+  - component: {fileID: 445975396}
+  m_Layer: 0
+  m_Name: SetPlantBefore
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &445975396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445975395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51278f8624fbe09499ff37b343ebb7b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SetPlantBeforeManager
+  tilemap: {fileID: 69659672}
+  AfterCoordinateInitEventSO: {fileID: 11400000, guid: 4fd682572327359449532a0dfb9feb06, type: 2}
+  setPlantList:
+  - worldPosition: {x: -14.85, y: 6.66, z: 0}
+    CARD: {fileID: 496225535252314283, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
+  - worldPosition: {x: -14.85, y: 3.14, z: 0}
+    CARD: {fileID: 496225535252314283, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
+  - worldPosition: {x: -14.85, y: -0.01, z: 0}
+    CARD: {fileID: 496225535252314283, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
+  - worldPosition: {x: -14.85, y: -3.61, z: 0}
+    CARD: {fileID: 496225535252314283, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
+  - worldPosition: {x: -14.85, y: -6.32, z: 0}
+    CARD: {fileID: 496225535252314283, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
+--- !u!4 &445975397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445975395}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &464544767
 GameObject:
   m_ObjectHideFlags: 0
@@ -5045,3 +5102,4 @@ SceneRoots:
   - {fileID: 2026832543}
   - {fileID: 1492302735}
   - {fileID: 1962491796}
+  - {fileID: 445975397}

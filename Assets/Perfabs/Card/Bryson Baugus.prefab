@@ -444,7 +444,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3408276963506984686}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.8799999, y: 1.0472001, z: 0.8799999}
   m_ConstrainProportionsScale: 1
@@ -479,7 +479,8 @@ MonoBehaviour:
   gameState: 0
   cardType_1: 0
   cardType_2: 0
-  cardName: Bryson Baugus
+  perfabType: 1
+  cardID: 3
   cooling: 7
   joinCooling: 1
   needXQ: 50
@@ -488,11 +489,12 @@ MonoBehaviour:
   ListNumber: 0
   coolingTimer: 0
   isChoosed: 0
-  plantPrefab: {fileID: 5381022702793435918, guid: 922f24e6bdad56e40aeb518dcf57cb67, type: 3}
+  object_Prefab: {fileID: 5381022702793435918, guid: 922f24e6bdad56e40aeb518dcf57cb67, type: 3}
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
   GamePlayEvent: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
   GameOverEvent: {fileID: 11400000, guid: ac801ff69a34e72478767f01406c2f64, type: 2}
   GameWinEventSO: {fileID: 11400000, guid: d1b8a2ca2954e7448bb778886f90a06d, type: 2}
+  SceneOverEventSO: {fileID: 11400000, guid: c5ebc7c25c9c95844847518e8175732a, type: 2}
   OnMouseClick: {fileID: 11400000, guid: 15f82aa3acd18684ca9fc46928d6a447, type: 2}
 --- !u!1 &4484142974168951703
 GameObject:

@@ -6,19 +6,28 @@ using UnityEngine.Tilemaps;
 [Serializable]
 public class SetPlant
 {
+    public CardID cardID;
     public Vector3 worldPosition;
-    public Card card;
 }
 
 
 
 public class SetPlantBeforeManager : MonoBehaviour
 {
+    public static SetPlantBeforeManager instance;
+
     public Tilemap tilemap;
 
     public VoidEventSO AfterCoordinateInitEventSO;
 
+    
+
     public List<SetPlant> setPlantList = new List<SetPlant>();
+
+    private void Awake()
+    {
+        instance = this;
+    }
 
     public void OnEnable()
     {
@@ -33,7 +42,7 @@ public class SetPlantBeforeManager : MonoBehaviour
     {
         foreach (var setPlant in setPlantList)
         {
-            PlacedObject(setPlant.worldPosition, setPlant.card);    
+            PlacedObject(setPlant.worldPosition, Card.cardDic[setPlant.cardID]);    
         }
     }
     private void PlacedObject(Vector3 worldPosition, Card card)
