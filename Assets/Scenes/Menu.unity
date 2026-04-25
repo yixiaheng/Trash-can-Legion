@@ -10152,6 +10152,7 @@ MonoBehaviour:
   xiongQiongText: {fileID: 1681410850}
   XQChange: {fileID: 11400000, guid: 172caa1fe88af694f9d667a91df80f00, type: 2}
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
+  SceneOverEventSO: {fileID: 0}
   XQPerfab: {fileID: 4837018897078184029, guid: 0f5cbe0dd0d33df43b6d592002e05334, type: 3}
 --- !u!4 &957330083
 Transform:
