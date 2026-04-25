@@ -1,0 +1,46 @@
+﻿using UnityEngine;
+using Unity.Collections;
+using System.Collections.Generic;
+
+public abstract class Plant : MonoBehaviour, Row
+{
+
+    //记录这个植物被放置在了哪个格子上
+    [HideInInspector]
+    public int x;
+    [HideInInspector]
+    public int y;
+
+    //一个私有card
+    [HideInInspector]
+    public Card card;
+    protected bool isDead = false;
+    public bool isPlaced = false;
+
+    
+    public int rowIndex { set; get; }
+
+    protected virtual void Update()
+    {
+        if (!isPlaced) return;
+    }
+
+    protected virtual void Die()
+    {
+        if (isDead) return;
+
+        isDead = true;
+        isPlaced = false;
+        MouseManager.instance.arr[y, x] = 0;
+        card.plantPool.Release(gameObject);
+
+    }   
+    public virtual void SetStart()
+    {
+        isPlaced = false;
+    }
+    public virtual void BePlaced()
+    {
+        isPlaced = true;
+    }
+}
