@@ -4,16 +4,23 @@ using System.Collections.Generic;
 using UnityEngine.Pool;
 public class TBSpawner : MonoBehaviour
 {
-    
+    public static TBSpawner instance;
+
     [Header("初始位置")]
     public Vector2 Position;
     public float Interval;
     public Vector2[] trailBlazerPositions;
     public int[] RawNum;
 
+    
+
     [Header("监听")]
     public TBSpawnEventSO tbSpawnEventSO;
 
+    private void Awake()
+    {
+        instance = this;
+    }
 
     private void Start()
     {
@@ -45,6 +52,8 @@ public class TBSpawner : MonoBehaviour
             Gizmos.DrawSphere((Vector3)trailBlazerPositions[i], 0.5f);
 
         }
+
+        
     }
 
     public void SpawnNode(TBSpawn tBSpawn)

@@ -97,8 +97,11 @@ public class MouseManager : MonoBehaviour
 
     private void OnClickMouseLeft(InputAction.CallbackContext context)
     {
+        
+        
+
         //如果当前鼠标有对象绑定
-        if (MouseBind == true && @object != null)
+        if (MouseBind == true && @object != null && card.perfabType == PerfabType.Plant)
         {
             var mouse = Mouse.current;
             Vector2 screenPosition = mouse.position.ReadValue();//鼠标在屏幕的坐标
@@ -110,7 +113,6 @@ public class MouseManager : MonoBehaviour
             int x = cellPosition.x + 5;
             int y = cellPosition.y + 3;
             Debug.Log("放置的格子是：" + $"({x}, {y})");
-
             if (x >= 0 && x < 10 && y >= 0 && y < 5)
             {
                 // arr uses [y, x]
@@ -126,8 +128,6 @@ public class MouseManager : MonoBehaviour
                         Debug.Log("plant为空");
                         return;
                     }
-
-
                     //把植物放置在该处
                     Coordinate.instance.arr[y, x] = 1;
                     XQChange.RaiseEvent(-card.needXQ);
@@ -157,7 +157,6 @@ public class MouseManager : MonoBehaviour
                         object_Comp.y = y;
                         object_Comp.rowIndex = y;
                     }
-
                     @object = null;
                 }
                 else
@@ -172,12 +171,61 @@ public class MouseManager : MonoBehaviour
                 //card.plantPool.Release(plant);
             }
         }
-        //如果当前鼠标没有植物绑定
+        else if (MouseBind == true && @object != null && card.perfabType == PerfabType.TB)
+        {
+            var mouse = Mouse.current;
+            Vector2 screenPosition = mouse.position.ReadValue();//鼠标在屏幕的坐标
+            Vector3 worldPosition = Camera.main.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, 0f));//鼠标对应的世界坐标
+
+            Vector3Int cellPosition = tilemap.WorldToCell(worldPosition);//世界坐标对应的cell网格坐标
+
+            // arr is [row, col] => [y, x] with size [5,10]
+            int x = cellPosition.x + 5;
+            int y = cellPosition.y + 3;
+            Debug.Log("放置的格子是：" + $"({x}, {y})");
+            if (x == 9 && y >= 0 && y < 5)
+            {
+
+                if (card == null)
+                {
+                    Debug.Log("没有绑定Card");
+                    return;
+                }
+                if (@object == null)
+                {
+                    Debug.Log("plant为空");
+                    return;
+                }
+               
+                XQChange.RaiseEvent(-card.needXQ);
+
+                //把card的冷却更新
+                card.joinCooling = true;
+                card.coolingTimer = card.cooling;
+                card.cardType_1 = CardType_1.Loading;
+
+                //x选择，鼠标点击的位置，y选择正常刷出僵尸的y坐标
+                @object.transform.position = new Vector3(worldPosition.x, TBSpawner.instance.trailBlazerPositions[y].y, 0f);
+                MouseBind = false;
+
+                var object_Comp = @object.GetComponent<Plant>();
+                if (object_Comp != null)
+                {
+                    object_Comp.BePlaced();
+                    // store indices consistent with arr[y, x]
+                    object_Comp.x = x;
+                    object_Comp.y = y;
+                    object_Comp.rowIndex = y;
+                }
+                @object = null;
+
+            }
+        }
         else
         {
-            if(TryGetMouseClickedObject(out GameObject clickedObj))
+            if (TryGetMouseClickedObject(out GameObject clickedObj))
             {
-                if(clickedObj.tag == "XQ")
+                if (clickedObj.tag == "XQ")
                 {
                     Debug.Log("点击了星琼");
                     clickedObj.GetComponent<XQ>().GetXQ();
@@ -187,7 +235,7 @@ public class MouseManager : MonoBehaviour
     }
 
 
-    
+
 
 
     // 全局检测鼠标点击2D物体

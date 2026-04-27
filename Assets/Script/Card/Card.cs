@@ -27,7 +27,9 @@ public enum CardID
     Bryson_Baugus,
 
     TB,
-    GlassTB
+    GlassTB,
+    BucketLidTB
+
 }
 
 //1是冷却状态，2是购买状态

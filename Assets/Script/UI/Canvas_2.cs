@@ -65,8 +65,9 @@ public class Canvas_2 : MonoBehaviour
         canvasGroup.alpha = 1; //设置Canvas_2的透明度为1
         gameMenuInference.SetActive(false);
         gameTimeSlider.value = 0; //重置游戏进度条
-        TimeManager.Instance.gameTimeSlider = gameTimeSlider; //重置游戏时间
-        TimeManager.Instance.gameTimeSlider = gameTimeSlider; //重置游戏时间
+        if(SceneChange.instance.currentMode == Game_Mode.NormalGame)
+            TimeManager.Instance.gameTimeSlider = gameTimeSlider; //重置游戏时间
+        
 
         //为Slider绑定当前音量值和事件
         MixerAudio.instance.mixer.GetFloat("BGM_Volume", out float BGMVolume);
