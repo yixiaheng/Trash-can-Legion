@@ -175,6 +175,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7178566274588904590, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -5897172195154982944, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -291,6 +295,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6398808988013202956, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6885913934761580794, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -316,9 +324,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8246148846924016782}
-    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 884342816387833860}
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
       insertIndex: -1
@@ -329,29 +334,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4052429108585165291}
+    - targetCorrespondingSourceObject: {fileID: -8653719598885068355, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 211726108467537701}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
 --- !u!1 &3124085155256569716 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8653719598885068355, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}
   m_PrefabInstance: {fileID: 3223791432795762377}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8246148846924016782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3124085155256569716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dac6769f322baa943a28c7fa226d48c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrailBlazer
-  MaxHealth: 150
-  health: 200
-  attackInterval: 1
-  moveSpeed: 0.7
-  attackDamage: 10
 --- !u!70 &884342816387833860
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -451,6 +442,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &211726108467537701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3124085155256569716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0feb353feacc4e42aaf4c098fe456f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlassTB
+  MaxHealth: 150
+  health: 100
+  attackInterval: 1
+  moveSpeed: 0.75
+  attackDamage: 20
+  glassesBreakHpPercent: 0.5
 --- !u!4 &4292743195833980695 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7552582706839291426, guid: cbbc8b4fa7ba6834f943dde17814ffd5, type: 3}

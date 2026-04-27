@@ -8,6 +8,7 @@ public class CasterManager : MonoBehaviour
 
     [Header("监听")]
     public VoidEventSO GameStartEventSO;
+    public VoidEventSO SceneOverEventSO;
 
     [HideInInspector]
     public ObjectPool<GameObject> CasterPool;
@@ -32,14 +33,22 @@ public class CasterManager : MonoBehaviour
     private void OnEnable()
     {
         GameStartEventSO.OnEventRaised += GameStartPlay;
+        SceneOverEventSO.OnEventRaised += SceneOver;
     }
     private void OnDisable()
     {
         GameStartEventSO.OnEventRaised -= GameStartPlay;
+        SceneOverEventSO.OnEventRaised -= SceneOver;
     }
     private void GameStartPlay()
     {
-        CasterPool = new ObjectPool<GameObject>(
+        if (ParentObject == null)
+        {
+            ParentObject = new GameObject("CasterManager");
+        }
+        if (CasterPool == null)
+        {
+            CasterPool = new ObjectPool<GameObject>(
             createFunc: CreateCaster,
             actionOnGet: OnGetCaster,
             actionOnRelease: OnReleaseCaster,
@@ -47,13 +56,28 @@ public class CasterManager : MonoBehaviour
             collectionCheck: true,
             defaultCapacity: 10,
             maxSize: 100
-        );
-
-        ParentObject = new GameObject("CasterManager");
+            );
+        }
     }
 
     private GameObject CreateCaster()
     {
+        if(ParentObject == null)
+        {
+            ParentObject = new GameObject("CasterManager");
+        }
+        if (CasterPool == null)
+        {
+            CasterPool = new ObjectPool<GameObject>(
+            createFunc: CreateCaster,
+            actionOnGet: OnGetCaster,
+            actionOnRelease: OnReleaseCaster,
+            actionOnDestroy: OnDestroyCaster,
+            collectionCheck: true,
+            defaultCapacity: 10,
+            maxSize: 100
+            );
+        }
         var caster = Instantiate(casterPerfab, ParentObject.transform);
         return caster;
     }
@@ -72,6 +96,19 @@ public class CasterManager : MonoBehaviour
         Destroy(caster);
     }
 
+    private void SceneOver()
+    {
+        if (CasterPool != null)
+        {
+            CasterPool.Clear();
+            CasterPool = null;
+        }
+        if(ParentObject != null)
+        {
+            Destroy(ParentObject);
+            ParentObject = null;
+        }
+    }
 
 
 }

@@ -47,12 +47,26 @@ public class Canvas_2 : MonoBehaviour
     }
     public void GameSceneLoad()
     {
+        switch(SceneChange.instance.currentMode)
+        {
+            case Game_Mode.NormalGame:
+
+                slider.SetActive(false); //隐藏游戏进度条
+                canvasGroup.interactable = false; //禁止交互
+                canvasGroup.blocksRaycasts = false;
+
+                break;
+            case Game_Mode.TrailBlazerGame:
+                
+                break;
+        }
+
+        //都需要进行的操作
         canvasGroup.alpha = 1; //设置Canvas_2的透明度为1
         gameMenuInference.SetActive(false);
-        slider.SetActive(false);//隐藏游戏进度条
         gameTimeSlider.value = 0; //重置游戏进度条
         TimeManager.Instance.gameTimeSlider = gameTimeSlider; //重置游戏时间
-        canvasGroup.interactable = false; //禁止交互
+        TimeManager.Instance.gameTimeSlider = gameTimeSlider; //重置游戏时间
 
         //为Slider绑定当前音量值和事件
         MixerAudio.instance.mixer.GetFloat("BGM_Volume", out float BGMVolume);

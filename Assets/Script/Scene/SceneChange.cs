@@ -1,10 +1,23 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
+
+public enum Game_Mode
+{
+    NormalGame,
+    TrailBlazerGame
+}
+
 public class SceneChange : MonoBehaviour
 {
     public static SceneChange instance;
+
+    
+    public List<Game_Mode> Modes = new List<Game_Mode>(); //游戏模式
+    public Game_Mode currentMode; //当前游戏模式
+
 
     [Header("加载界面配置")]
     public GameObject loadingPanel; //加载界面
@@ -124,6 +137,7 @@ public class SceneChange : MonoBehaviour
         }
         
         currentScene = SceneManager.GetActiveScene().name;
+        
         OnSceneChanged();
 
         LoadingAnim.SetTrigger("SceneLoading"); //播放加载完成动画
@@ -141,9 +155,6 @@ public class SceneChange : MonoBehaviour
         }
         else if(currentScene.StartsWith("Game_"))
         {
-            GameSceneLoadEventSO.RaiseEvent(); //广播游戏场景加载事件
-            XingQiongManager.Instance.SetStartXQ(100);
-
             // 例子：GameProcessScene = "Game_5"
             string text = currentScene; // 当前场景名称，例如 "Game_5"
 
@@ -152,6 +163,14 @@ public class SceneChange : MonoBehaviour
 
             // 转成 int 数字
             currentlevel = int.Parse(numberText);
+
+            //当前的游戏模式是什么？决定是否进行一系列操作
+            currentMode = Modes[currentlevel-1];
+            
+
+            GameSceneLoadEventSO.RaiseEvent(); //广播游戏场景加载事件
+            XingQiongManager.Instance.SetStartXQ(100);
+
         }
     }
 

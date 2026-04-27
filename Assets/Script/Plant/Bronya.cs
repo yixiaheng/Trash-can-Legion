@@ -85,6 +85,10 @@ public class Bronya : Plant , IInjured
 
     protected void Attack()
     {
+        // 通用死亡/销毁阻断
+        if (this == null || gameObject == null || isDead) return;
+
+
         var casterManager = card.GetComponent<CasterManager>();
         GameObject caster = casterManager.CasterPool.Get();
         caster.GetComponent<Caster>().SetStart();

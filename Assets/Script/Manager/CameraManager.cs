@@ -55,6 +55,11 @@ public class CameraManager : MonoBehaviour
    
     public void CameraMove()
     {
+        if (SceneChange.instance.currentMode != Game_Mode.NormalGame)
+        {
+            return;
+        }
+
         MyCamera = Camera.main;
 
         MyCamera.transform.position = new Vector3(Start_x, MyCamera.transform.position.y, MyCamera.transform.position.z);

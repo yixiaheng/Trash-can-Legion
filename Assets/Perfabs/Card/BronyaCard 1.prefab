@@ -316,6 +316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CasterManager
   casterPerfab: {fileID: 3590048918312227149, guid: 5abe3280d7de1a44e96beed0df4c2660, type: 3}
   GameStartEventSO: {fileID: 11400000, guid: a47b68f40d1aa944d9ff17cc33404897, type: 2}
+  SceneOverEventSO: {fileID: 11400000, guid: ac801ff69a34e72478767f01406c2f64, type: 2}
 --- !u!1 &3632112292589794268
 GameObject:
   m_ObjectHideFlags: 0

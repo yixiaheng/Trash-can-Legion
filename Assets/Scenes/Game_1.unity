@@ -3084,6 +3084,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd5cbc08b40701841baf5766d50df585, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameMode
+  mode: 0
 --- !u!4 &1244988899
 Transform:
   m_ObjectHideFlags: 0
@@ -4915,11 +4916,11 @@ MonoBehaviour:
   - tBSpawn:
       pair:
         type: 0
-        TBPrefab: {fileID: 3124085155256569716, guid: fc5357453a2ba974a906226805337398, type: 3}
+        TBPrefab: {fileID: 3124085155256569716, guid: c7c0cec09c1026f41bb1a8374e10c2b4, type: 3}
       num: 7
       isRandomSpawn: 0
       interval: 10
-    timeTrigger: 7
+    timeTrigger: 0
   - tBSpawn:
       pair:
         type: 0

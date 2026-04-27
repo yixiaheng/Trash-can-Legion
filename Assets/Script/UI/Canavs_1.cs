@@ -39,33 +39,82 @@ public class Canavs_1 : MonoBehaviour
     }
     private void GameSceneLoad()
     {
-        canvasGroup.alpha = 1;
-        CardLibrary.SetActive(false); //隐藏卡牌库界面
-        canvasGroup.interactable = false; //禁止交互
-        canvasGroup.blocksRaycasts = false;
+        switch(SceneChange.instance.currentMode)
+        {
+            case Game_Mode.NormalGame:
+
+                canvasGroup.alpha = 1;
+                CardLibrary.SetActive(false); //隐藏卡牌库界面
+                canvasGroup.interactable = false; //禁止交互
+                canvasGroup.blocksRaycasts = false;
+
+                break;
+            case Game_Mode.TrailBlazerGame:
+
+                canvasGroup.alpha = 0;
+                CardLibrary.SetActive(false); //隐藏卡牌库界面
+                canvasGroup.interactable = false; //禁止交互
+                canvasGroup.blocksRaycasts = false;
+                
+
+                break;
+        }
     }
     private void GameStart()
     {
-        CardLibrary.SetActive(true); //显示卡牌库界面
-        canvasGroup.interactable = true; //允许交互
-        canvasGroup.blocksRaycasts = true;
-
+        switch (SceneChange.instance.currentMode)
+        {
+            case Game_Mode.NormalGame:
+                CardLibrary.SetActive(true); //显示卡牌库界面
+                canvasGroup.interactable = true; //允许交互
+                canvasGroup.blocksRaycasts = true;
+                break;
+            case Game_Mode.TrailBlazerGame:
+                CardLibrary.SetActive(false); //隐藏卡牌库界面
+                canvasGroup.interactable = false; //禁止交互
+                canvasGroup.blocksRaycasts = false;
+                break;
+        }
     }
     public void MakeSureStartGame()
     {
-        CardLibrary.SetActive(false); //隐藏卡牌库界面
-        canvasGroup.interactable = false; //禁止交互
-        canvasGroup.blocksRaycasts = false;
-        GameReadyOverEventSO.RaiseEvent(); //广播游戏准备完成事件
+        switch (SceneChange.instance.currentMode)
+        {
+            case Game_Mode.NormalGame:
+                CardLibrary.SetActive(false); //显示卡牌库界面
+                canvasGroup.interactable = false; //允许交互
+                canvasGroup.blocksRaycasts = false;
+                GameReadyOverEventSO.RaiseEvent(); //广播游戏准备完成事件
+                break;
+            case Game_Mode.TrailBlazerGame:
+                return;
+        }
+
+        if (SceneChange.instance.currentMode != Game_Mode.NormalGame)
+        {
+            return;
+        }
     }
    
     private void GamePlay()
     {
-        canvasGroup.interactable = true; //允许交互
-        canvasGroup.blocksRaycasts = true;
+        switch (SceneChange.instance.currentMode)
+        {
+            case Game_Mode.NormalGame:
+                canvasGroup.interactable = true; //允许交互
+                canvasGroup.blocksRaycasts = true;
+                break;
+            case Game_Mode.TrailBlazerGame:
+                return;
+        }
     }
     private void MenuSceneLoad()
     {
+        if (SceneChange.instance.currentMode != Game_Mode.NormalGame)
+        {
+            return;
+        }
+
         canvasGroup.alpha = 0; //设置Canvas_1的透明度为0
         canvasGroup.interactable = false; //禁止交互
         canvasGroup.blocksRaycasts = false;

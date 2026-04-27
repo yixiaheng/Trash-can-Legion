@@ -124,7 +124,7 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
         return false;
     }
 
-    private IEnumerator ReleaseTB()
+    protected IEnumerator ReleaseTB()
     {
         yield return new WaitForSeconds(2f); //等待1秒钟，确保死亡动画播放完毕
         var pool = TBManager.instance.GetPool(this.gameObject);

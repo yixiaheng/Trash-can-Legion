@@ -4176,7 +4176,7 @@ GameObject:
   - component: {fileID: 390961772}
   - component: {fileID: 390961771}
   m_Layer: 5
-  m_Name: TaskBar
+  m_Name: PlantCardColumn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10152,7 +10152,7 @@ MonoBehaviour:
   xiongQiongText: {fileID: 1681410850}
   XQChange: {fileID: 11400000, guid: 172caa1fe88af694f9d667a91df80f00, type: 2}
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
-  SceneOverEventSO: {fileID: 0}
+  SceneOverEventSO: {fileID: 11400000, guid: ac801ff69a34e72478767f01406c2f64, type: 2}
   XQPerfab: {fileID: 4837018897078184029, guid: 0f5cbe0dd0d33df43b6d592002e05334, type: 3}
 --- !u!4 &957330083
 Transform:
@@ -14025,6 +14025,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6a8d77ec9eb2c142bc326b05ebd637f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChange
+  Modes: 000000000000000001000000000000000000000000000000
+  currentMode: 0
   loadingPanel: {fileID: 1322712438}
   LoadingAnim: {fileID: 1322712439}
   canvas_1: {fileID: 752479132}
@@ -16062,9 +16064,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2347071762825235920}
   - {fileID: 3886974532234900752}
   - {fileID: 7572500853907840136}
-  - {fileID: 2347071762825235920}
   - {fileID: 7194789901033990370}
   m_Father: {fileID: 2024849921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -21326,6 +21328,14 @@ PrefabInstance:
       value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 4440946009834353457, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8799998
+      objectReference: {fileID: 0}
+    - target: {fileID: 4440946009834353457, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8799998
+      objectReference: {fileID: 0}
+    - target: {fileID: 4440946009834353457, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -21355,11 +21365,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4440946009834353457, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 140
+      value: -63
       objectReference: {fileID: 0}
     - target: {fileID: 4440946009834353457, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -316
+      value: -317
       objectReference: {fileID: 0}
     - target: {fileID: 4440946009834353457, guid: 63c5b93ed49e86e4cb17a49c3042b49c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -21674,11 +21684,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1292561280160352750, guid: d23918a127ff96745bcac4b32819c94b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -182.69998
+      value: -101
       objectReference: {fileID: 0}
     - target: {fileID: 1292561280160352750, guid: d23918a127ff96745bcac4b32819c94b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -451.73004
+      value: -115
       objectReference: {fileID: 0}
     - target: {fileID: 1292561280160352750, guid: d23918a127ff96745bcac4b32819c94b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

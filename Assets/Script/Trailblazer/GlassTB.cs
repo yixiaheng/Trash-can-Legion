@@ -3,6 +3,7 @@
 // 戴眼镜僵尸：继承基础僵尸，保留原有走路/攻击/死亡逻辑，新增“掉眼镜”逻辑
 public class GlassTB : TrailBlazer
 {
+    
     [Header("眼镜僵尸参数")]
     [SerializeField, Range(0f, 1f)]
     private float glassesBreakHpPercent = 0.5f; // 血量 <= 50% 时掉眼镜
