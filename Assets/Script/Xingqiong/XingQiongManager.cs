@@ -7,6 +7,7 @@ public class XingQiongManager : MonoBehaviour
     public static XingQiongManager Instance;
     public int xingQiong;
     public TextMeshProUGUI xiongQiongText;
+    public TextMeshProUGUI CurrentXQText;//用于区分不同模式下的星琼显示
 
     [Header("监听")]
     public IntEventSO XQChange;
@@ -30,14 +31,12 @@ public class XingQiongManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-
-        
     }
 
     public void SetStartXQ(int XQ)
     {
         xingQiong = XQ;
-        xiongQiongText.text = xingQiong.ToString();
+        CurrentXQText.text = xingQiong.ToString();
     }
 
    
@@ -58,7 +57,7 @@ public class XingQiongManager : MonoBehaviour
     private void ChangeXQ(int XQ)
     {
         xingQiong += XQ;
-        xiongQiongText.text = xingQiong.ToString();
+        CurrentXQText.text = xingQiong.ToString();
     }
 
     private void SetStart()
@@ -75,13 +74,25 @@ public class XingQiongManager : MonoBehaviour
             maxSize: 50
         );
 
-        SetStartXQ(50);
+
+
+        if (SceneChange.instance.currentMode == Game_Mode.NormalGame)
+        {
+            CurrentXQText = xiongQiongText;
+            SetStartXQ(50);
+        }
+        else if (SceneChange.instance.currentMode == Game_Mode.TrailBlazerGame)
+        {
+            CurrentXQText =TBModeManager.instance.XQText;
+            int XQNumber = TBModeManager.instance.StartXQ;
+            SetStartXQ(XQNumber);
+        }
     }
 
     private void SceneOver()
     {
         xingQiong = 0;
-        xiongQiongText.text = xingQiong.ToString();
+        CurrentXQText.text = xingQiong.ToString();
         if (XQPool != null)
         {
             XQPool.Clear();

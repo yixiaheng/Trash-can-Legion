@@ -345,6 +345,8 @@ MonoBehaviour:
   y: 0
   card: {fileID: 0}
   isPlaced: 0
+  GamePlayEventSO: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
+  startPlay: 0
   MaxHealth: 0
   currentHealth: 0
   Broken: 0.41

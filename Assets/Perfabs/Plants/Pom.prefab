@@ -600,6 +600,7 @@ MonoBehaviour:
   productionTime: 6
   MaxHealth: 50
   currentHealth: 0
+  GamePlayEventSO: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
   StartAudio_1: {fileID: -7988966844293990535}
   StartAudio_2: {fileID: -880134384110085552}
   product_Audio: {fileID: 569576774807282769}

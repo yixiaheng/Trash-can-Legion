@@ -10150,6 +10150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::XingQiongManager
   xingQiong: 1000
   xiongQiongText: {fileID: 1681410850}
+  CurrentXQText: {fileID: 0}
   XQChange: {fileID: 11400000, guid: 172caa1fe88af694f9d667a91df80f00, type: 2}
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
   SceneOverEventSO: {fileID: 11400000, guid: ac801ff69a34e72478767f01406c2f64, type: 2}

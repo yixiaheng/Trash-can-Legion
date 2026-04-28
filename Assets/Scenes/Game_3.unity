@@ -564,6 +564,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TBModeManager
   GamePlayEventSO: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
   CountDown: {fileID: 1249799317}
+  XQText: {fileID: 1867301750}
+  Image: {fileID: 1390061649}
+  StartXQ: 1000
 --- !u!114 &445766212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -691,6 +694,16 @@ MonoBehaviour:
     worldPosition: {x: -14.85, y: -3.61, z: 0}
   - cardID: 0
     worldPosition: {x: -14.85, y: -6.32, z: 0}
+  - cardID: 1
+    worldPosition: {x: -5.3, y: 2.83, z: 0}
+  - cardID: 1
+    worldPosition: {x: -1.86, y: -4.23, z: 0}
+  - cardID: 1
+    worldPosition: {x: -8.63, y: -0.62, z: 0}
+  - cardID: 3
+    worldPosition: {x: 8.18, y: -0.62, z: 0}
+  - cardID: 3
+    worldPosition: {x: 8.18, y: 6.63, z: 0}
 --- !u!4 &445975397
 Transform:
   m_ObjectHideFlags: 0
@@ -1734,6 +1747,7 @@ GameObject:
   - component: {fileID: 1390061650}
   - component: {fileID: 1390061652}
   - component: {fileID: 1390061651}
+  - component: {fileID: 1390061653}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -1773,7 +1787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.43137255}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.15686275}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1798,6 +1812,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1390061649}
   m_CullTransparentMesh: 1
+--- !u!95 &1390061653
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390061649}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6382d474792f46345978697dee25ec6b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1474961181
 GameObject:
   m_ObjectHideFlags: 0

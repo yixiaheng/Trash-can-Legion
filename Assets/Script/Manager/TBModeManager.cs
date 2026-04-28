@@ -5,12 +5,24 @@ using DG.Tweening;
 
 public class TBModeManager : MonoBehaviour
 {
+    public static TBModeManager instance;
+
     public VoidEventSO GamePlayEventSO;
     public TextMeshProUGUI CountDown;
+    public TextMeshProUGUI XQText;
+    public GameObject Image;
 
     private Sequence _seq;
     private EventSystem _es;
     private int _token; // 防止重复启动导致串号
+
+    [Range(200,1000)]
+    public int StartXQ;
+
+    public void Awake()
+    {
+        instance = this;
+    }
 
     private void Start()
     {
@@ -19,6 +31,8 @@ public class TBModeManager : MonoBehaviour
             Debug.LogError("[TB] CountDown 未绑定");
             return;
         }
+
+        Image.SetActive(false);
 
         _es = EventSystem.current;
         Debug.Log($"[TB] Start: EventSystem.current = {(_es ? _es.name : "NULL")}");

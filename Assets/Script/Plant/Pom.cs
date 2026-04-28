@@ -15,10 +15,21 @@ public class Pom : Plant , IInjured
 
     private float timer;
 
+    
+
     [Header("音频资源")]
     public AudioDefination StartAudio_1;
     public AudioDefination StartAudio_2;
     public AudioDefination product_Audio;
+
+    private void OnEnable()
+    {
+        GamePlayEventSO.OnEventRaised += GamePlay;
+    }
+    private void OnDisable()
+    {
+        GamePlayEventSO.OnEventRaised -= GamePlay;
+    }
 
     private void Awake()
     {
@@ -37,6 +48,8 @@ public class Pom : Plant , IInjured
 
         currentHealth = MaxHealth;
 
+        startPlay = false;
+
     }
     private void Start()
     {
@@ -53,8 +66,9 @@ public class Pom : Plant , IInjured
     protected override void Update()
     {
         base.Update();
+        if(startPlay == false) return;
 
-        if(isPlaced == false) return;
+        if (isPlaced == false) return;
 
         timer += Time.deltaTime;
         if (timer >= productionTime)
@@ -67,10 +81,20 @@ public class Pom : Plant , IInjured
             Idle();
         }
     }
+    public void GamePlay()
+    {
+        timer = 0;
+        startPlay = true;
+    }
+
     public override void BePlaced()
     {
         base.BePlaced();
+
+        if(startPlay == false) return;
+
         int i = Random.Range(1, 3);
+
         switch (i)
         {
             case 1:
@@ -89,6 +113,8 @@ public class Pom : Plant , IInjured
 
     private void ProduceSun()
     {
+        if(SceneChange.instance.currentMode == Game_Mode.TrailBlazerGame) return;
+
         Debug.Log("Pom produced sun.");
 
         anim.SetBool("product", true);

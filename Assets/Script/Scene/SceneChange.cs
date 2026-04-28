@@ -170,7 +170,7 @@ public class SceneChange : MonoBehaviour
 
             GameSceneLoadEventSO.RaiseEvent(); //广播游戏场景加载事件
 
-            XingQiongManager.Instance.SetStartXQ(100);
+            //XingQiongManager.Instance.SetStartXQ(100);
 
         }
     }

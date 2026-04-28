@@ -152,6 +152,7 @@ public class MouseManager : MonoBehaviour
                     if (object_Comp != null)
                     {
                         object_Comp.BePlaced();
+                        object_Comp.startPlay = true;
                         // store indices consistent with arr[y, x]
                         object_Comp.x = x;
                         object_Comp.y = y;
@@ -205,7 +206,7 @@ public class MouseManager : MonoBehaviour
                 card.cardType_1 = CardType_1.Loading;
 
                 //x选择，鼠标点击的位置，y选择正常刷出僵尸的y坐标
-                @object.transform.position = new Vector3(worldPosition.x, TBSpawner.instance.trailBlazerPositions[y].y, 0f);
+                @object.transform.position = new Vector3(worldPosition.x, TBSpawner.instance.trailBlazerPositions[4 - y].y, 0f);
                 MouseBind = false;
 
                 var object_Comp = @object.GetComponent<Plant>();
@@ -217,6 +218,7 @@ public class MouseManager : MonoBehaviour
                     object_Comp.y = y;
                     object_Comp.rowIndex = y;
                 }
+                TBModeManager.instance.Image.SetActive(false);
                 @object = null;
 
             }

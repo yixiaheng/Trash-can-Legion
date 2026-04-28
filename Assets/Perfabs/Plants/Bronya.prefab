@@ -287,7 +287,7 @@ PrefabInstance:
       objectReference: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
     - target: {fileID: -8653719598885068355, guid: 6158c62dcb7ee9341912023872172beb, type: 3}
       propertyPath: m_Name
-      value: Bronya 1
+      value: Bronya
       objectReference: {fileID: 0}
     - target: {fileID: -8653719598885068355, guid: 6158c62dcb7ee9341912023872172beb, type: 3}
       propertyPath: m_TagString
@@ -437,6 +437,8 @@ MonoBehaviour:
   y: 0
   card: {fileID: 0}
   isPlaced: 0
+  GamePlayEventSO: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
+  startPlay: 0
   MaxHealth: 70
   attackLayer:
     serializedVersion: 2

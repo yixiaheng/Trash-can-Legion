@@ -221,7 +221,7 @@ public class Card : MonoBehaviour
         {
             if (MouseManager.instance.@object != null)
             {
-                //如果此时鼠标上已经有植物了，就不允许再点击卡牌了
+                
                 return;
             }
 
@@ -233,18 +233,24 @@ public class Card : MonoBehaviour
                 MouseManager.instance.card = this;
                 OnMouseClick.RaiseEvent();
 
-                
-                var object_Comp = @object.GetComponent<Plant>();
-                if (object_Comp != null)
+                switch (perfabType)
                 {
-                    object_Comp.card = this;
-                    object_Comp.SetStart();
+                    case PerfabType.TB:
+                        TBModeManager.instance.Image.SetActive(true);
+                        break;
+                    case PerfabType.Plant:
+                        var object_Comp = @object.GetComponent<Plant>();
+                        if (object_Comp != null)
+                        {
+                            object_Comp.card = this;
+                            object_Comp.SetStart();
+                        }
+                        else
+                        {
+                            Debug.LogError("Plant prefab 上没有挂 Plant 组件");
+                        }
+                        break;
                 }
-                else
-                {
-                    Debug.LogError("Plant prefab 上没有挂 Plant 组件");
-                }
-                
             }
         }
     }

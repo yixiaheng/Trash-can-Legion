@@ -17,7 +17,11 @@ public abstract class Plant : MonoBehaviour, Row
     protected bool isDead = false;
     public bool isPlaced = false;
 
-    
+    [Header("游戏开始")]
+    public VoidEventSO GamePlayEventSO;
+    [HideInInspector]
+    public bool startPlay;
+
     public int rowIndex { set; get; }
 
     protected virtual void Update()
