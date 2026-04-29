@@ -9,6 +9,9 @@ public class CameraManager : MonoBehaviour
     public Canvas canvas_1;
     public Canvas canvas_2;
 
+    [Header("画面比例锁定")]
+    public float targetAspect = 16f / 9f;      // 按你设计来，一般是 16:9
+
     [Header("监听")]
     public VoidEventSO GameSceneLoadEventSO;
     public VoidEventSO GameReadyOverEventSO;
@@ -52,7 +55,13 @@ public class CameraManager : MonoBehaviour
         MyCamera = Camera.main;
         canvas_1.worldCamera = MyCamera;
     }
-   
+
+    private void Update()
+    {
+        MyCamera = Camera.main;
+        UpdateCameraViewport();
+    }
+
     public void CameraMove()
     {
         if (SceneChange.instance.currentMode != Game_Mode.NormalGame)
@@ -106,5 +115,25 @@ public class CameraManager : MonoBehaviour
         
     }
 
-   
+    private void UpdateCameraViewport()
+    {
+        Camera cam = MyCamera;
+        if (cam == null) return;
+
+        // 当前屏幕的宽高比
+        float currentAspect = (float)Screen.width / Screen.height;
+
+        if (currentAspect > targetAspect)
+        {
+            // 屏幕比目标更宽 → 左右留黑边，画面居中
+            float scaleHeight = targetAspect / currentAspect;
+            cam.rect = new Rect((1f - scaleHeight) / 2f, 0, scaleHeight, 1f);
+        }
+        else
+        {
+            // 屏幕比目标更高 → 上下留黑边，画面居中
+            float scaleWidth = currentAspect / targetAspect;
+            cam.rect = new Rect(0, (1f - scaleWidth) / 2f, 1f, scaleWidth);
+        }
+    }
 }

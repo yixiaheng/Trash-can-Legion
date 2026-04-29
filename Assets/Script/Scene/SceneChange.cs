@@ -22,11 +22,8 @@ public class SceneChange : MonoBehaviour
     [Header("加载界面配置")]
     public GameObject loadingPanel; //加载界面
     public Animator LoadingAnim;
-    [Header("游戏关卡配置")]
-    public Canvas canvas_1;
-    public Canvas canvas_2;
-    //[Header("卡牌绑定")]
-    //public Card[] cards;
+    
+    
 
     [Header("广播")]
     public VoidEventSO GameSceneLoadEventSO;
