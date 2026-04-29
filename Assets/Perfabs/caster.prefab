@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5570236046077516248}
   - component: {fileID: -5265939807299673281}
   - component: {fileID: -4253943507919992822}
-  - component: {fileID: 3460352508589704966}
   - component: {fileID: 8873361042621009998}
   m_Layer: 0
   m_Name: caster
@@ -182,25 +181,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c519302de06476458302b9939bf96b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Caster
+  SceneOverEventSO: {fileID: 11400000, guid: c5ebc7c25c9c95844847518e8175732a, type: 2}
   damage: 25
   manager: {fileID: 0}
   velocity: 16
   rb: {fileID: 0}
---- !u!114 &3460352508589704966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3590048918312227149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1e2b85a9f0d4f646b1db665b506aff6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioDefination
-  playAudioEventSO: {fileID: 11400000, guid: 061eed25151768949a6f35e1386872d0, type: 2}
-  audioClip: {fileID: 0}
-  playOnEnable: 0
 --- !u!95 &8873361042621009998
 Animator:
   serializedVersion: 7

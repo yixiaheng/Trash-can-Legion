@@ -24,6 +24,22 @@ public abstract class Plant : MonoBehaviour, Row
 
     public int rowIndex { set; get; }
 
+    protected virtual void OnEnable()
+    {
+        if (GamePlayEventSO != null)
+            GamePlayEventSO.OnEventRaised += GamePlay;
+    }
+    protected virtual void OnDisable()
+    {
+        if (GamePlayEventSO != null)
+            GamePlayEventSO.OnEventRaised -= GamePlay;
+    }
+
+    public virtual void GamePlay()
+    {
+        startPlay = true;
+    }
+
     protected virtual void Update()
     {
         if (!isPlaced) return;
@@ -41,9 +57,11 @@ public abstract class Plant : MonoBehaviour, Row
     }   
     public virtual void SetStart()
     {
+        isDead = false;
+        startPlay = false;
         isPlaced = false;
     }
-    public virtual void BePlaced()
+    public virtual void BePlaced(bool isPlayerPlaced = true)
     {
         isPlaced = true;
     }

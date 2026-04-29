@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Pool;
@@ -99,6 +99,7 @@ public class TBSpawner : MonoBehaviour
         }
         tb.GetComponent<TrailBlazer>().Init(line);
         tb.transform.position = trailBlazerPositions[line];
+        tb.GetComponent<TrailBlazer>().BePlaced(); // 立即激活刷怪点生成的僵尸
 
         Debug.Log("Spawn " + pair.type + " in line " + line);
     }

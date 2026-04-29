@@ -22,15 +22,6 @@ public class Pom : Plant , IInjured
     public AudioDefination StartAudio_2;
     public AudioDefination product_Audio;
 
-    private void OnEnable()
-    {
-        GamePlayEventSO.OnEventRaised += GamePlay;
-    }
-    private void OnDisable()
-    {
-        GamePlayEventSO.OnEventRaised -= GamePlay;
-    }
-
     private void Awake()
     {
         
@@ -81,17 +72,16 @@ public class Pom : Plant , IInjured
             Idle();
         }
     }
-    public void GamePlay()
+    public override void GamePlay()
     {
+        base.GamePlay();
         timer = 0;
-        startPlay = true;
     }
 
-    public override void BePlaced()
+    public override void BePlaced(bool isPlayerPlaced = true)
     {
-        base.BePlaced();
-
-        if(startPlay == false) return;
+        base.BePlaced(isPlayerPlaced);
+        if (!isPlayerPlaced) return; // 如果不是玩家手动放的，直接阻断语音
 
         int i = Random.Range(1, 3);
 

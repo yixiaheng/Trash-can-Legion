@@ -1323,6 +1323,8 @@ MonoBehaviour:
     worldPosition: {x: -14.85, y: -3.61, z: 0}
   - cardID: 0
     worldPosition: {x: -14.85, y: -6.32, z: 0}
+  - cardID: 1
+    worldPosition: {x: -11.6, y: -6.32, z: 0}
 --- !u!4 &445975397
 Transform:
   m_ObjectHideFlags: 0

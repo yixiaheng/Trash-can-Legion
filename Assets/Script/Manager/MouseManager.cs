@@ -209,13 +209,12 @@ public class MouseManager : MonoBehaviour
                 @object.transform.position = new Vector3(worldPosition.x, TBSpawner.instance.trailBlazerPositions[4 - y].y, 0f);
                 MouseBind = false;
 
-                var object_Comp = @object.GetComponent<Plant>();
+                var object_Comp = @object.GetComponent<TrailBlazer>();
                 if (object_Comp != null)
                 {
+                    object_Comp.Init(y);
                     object_Comp.BePlaced();
                     // store indices consistent with arr[y, x]
-                    object_Comp.x = x;
-                    object_Comp.y = y;
                     object_Comp.rowIndex = y;
                 }
                 TBModeManager.instance.Image.SetActive(false);

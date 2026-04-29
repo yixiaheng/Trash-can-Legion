@@ -45,6 +45,7 @@ public class Bronya : Plant , IInjured
 
         MaxHealth = card.health;
         currentHealth = MaxHealth;
+        
     }
     private void Start()
     {
@@ -59,7 +60,10 @@ public class Bronya : Plant , IInjured
     }
     protected override void Update()
     {
+        base.Update();
+        
         if(isPlaced == false) return;
+        if(startPlay == false) return;
 
         endLine = new Vector2(endLine_x, transform.position.y);
         RayCast();
@@ -88,9 +92,13 @@ public class Bronya : Plant , IInjured
         // 通用死亡/销毁阻断
         if (this == null || gameObject == null || isDead) return;
 
+        if (card == null) return;
+        var casterManager = card.gameObject.GetComponent<CasterManager>();
+        if (casterManager == null) return;
 
-        var casterManager = card.GetComponent<CasterManager>();
         GameObject caster = casterManager.CasterPool.Get();
+        if (caster == null) return;
+
         caster.GetComponent<Caster>().SetStart();
         caster.transform.position = transform.position + casterPosition;
         Caster caster_ = caster.GetComponent<Caster>();
@@ -111,9 +119,11 @@ public class Bronya : Plant , IInjured
     {
 
     }
-    public override void BePlaced()
+    public override void BePlaced(bool isPlayerPlaced = true)
     {
-        base.BePlaced();
+        base.BePlaced(isPlayerPlaced);
+        if (!isPlayerPlaced) return; // 如果不是玩家手动放的，直接阻断语音
+
         int i = Random.Range(1, 3);
         switch (i)
         {
@@ -153,16 +163,19 @@ public class Bronya : Plant , IInjured
     private void RayCast()
     {
         Vector2 origin = transform.position;
-        //Vector2 direct = Vector2.right;
 
         RaycastHit2D hit = Physics2D.Linecast(origin, endLine, attackLayer);
         if (hit)
         {
-            
-            if (hit.transform.root.CompareTag("Trailblazer"))
+            // Check if the hit object itself, its parent, or root is a trailing blazer. 
+            // It's safest to check for the component or tag directly on the hit object.
+            if (hit.collider.CompareTag("Trailblazer") || hit.collider.GetComponentInParent<TrailBlazer>() != null)
             {
-                //Debug.Log("AAA");
                 isAttacking = true;
+            }
+            else
+            {
+                isAttacking = false;
             }
         }
         else

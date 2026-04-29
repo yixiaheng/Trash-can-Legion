@@ -21424,6 +21424,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1671622506}
     m_Modifications:
+    - target: {fileID: 424050135124274275, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
+      propertyPath: GamePlayEventSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
     - target: {fileID: 3316231412797288585, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
       propertyPath: m_Name
       value: BronyaCard

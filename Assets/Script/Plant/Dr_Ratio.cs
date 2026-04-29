@@ -34,6 +34,7 @@ public class Dr_Ratio : Plant, IAttack
         base.Update();
         
         if(isPlaced == false) return;
+        if(startPlay == false) return;
 
         //base中判断是否被放置，放置之后立刻攻击
         if (Attack == false)

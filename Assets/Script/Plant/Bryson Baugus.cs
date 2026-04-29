@@ -104,9 +104,11 @@ public class BrysonBaugus : Plant, IInjured
         Debug.Log("一个BroysonBaugus被回收");
     }
 
-    public override void BePlaced()
+    public override void BePlaced(bool isPlayerPlaced)
     {
-        base.BePlaced();
+        base.BePlaced(isPlayerPlaced);
+        if (!isPlayerPlaced) return;
+
         int i = Random.Range(1, 4);
         switch (i)
         {

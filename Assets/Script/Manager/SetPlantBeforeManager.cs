@@ -55,6 +55,8 @@ public class SetPlantBeforeManager : MonoBehaviour
 
         GameObject @object = card.GetCardObject();
 
+        @object.GetComponent<Plant>().card = card;
+
         if (x >= 0 && x < 10 && y >= 0 && y < 5)
         {
             // arr uses [y, x]
@@ -90,7 +92,7 @@ public class SetPlantBeforeManager : MonoBehaviour
                 var object_Comp = @object.GetComponent<Plant>();
                 if (object_Comp != null)
                 {
-                    object_Comp.BePlaced();
+                    object_Comp.BePlaced(false); // 关卡预设的植物静默放置，不触发语音
                     // store indices consistent with arr[y, x]
                     object_Comp.x = x;
                     object_Comp.y = y;

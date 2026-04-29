@@ -3,11 +3,13 @@ using UnityEngine;
 using UnityEngine.Pool;
 public class CasterManager : MonoBehaviour
 {
+    
+
     [SerializeField]
     private GameObject casterPerfab;
 
     [Header("监听")]
-    public VoidEventSO GameStartEventSO;
+    public VoidEventSO GamePlayEventSO;
     public VoidEventSO SceneOverEventSO;
 
     [HideInInspector]
@@ -15,32 +17,18 @@ public class CasterManager : MonoBehaviour
 
     private GameObject ParentObject;
 
-    private void Awake()
-    {
-        //CasterPool = new ObjectPool<GameObject>(
-        //    createFunc: CreateCaster,
-        //    actionOnGet: OnGetCaster,
-        //    actionOnRelease: OnReleaseCaster,
-        //    actionOnDestroy: OnDestroyCaster,
-        //    collectionCheck: true,
-        //    defaultCapacity: 10,
-        //    maxSize: 100
-        //);
-
-        //ParentObject = new GameObject("CasterManager");
-    }
-
     private void OnEnable()
     {
-        GameStartEventSO.OnEventRaised += GameStartPlay;
+        GamePlayEventSO.OnEventRaised += CreatePool;
         SceneOverEventSO.OnEventRaised += SceneOver;
     }
     private void OnDisable()
     {
-        GameStartEventSO.OnEventRaised -= GameStartPlay;
+        GamePlayEventSO.OnEventRaised -= CreatePool;
         SceneOverEventSO.OnEventRaised -= SceneOver;
     }
-    private void GameStartPlay()
+
+    private void CreatePool()
     {
         if (ParentObject == null)
         {
@@ -49,35 +37,47 @@ public class CasterManager : MonoBehaviour
         if (CasterPool == null)
         {
             CasterPool = new ObjectPool<GameObject>(
-            createFunc: CreateCaster,
-            actionOnGet: OnGetCaster,
-            actionOnRelease: OnReleaseCaster,
-            actionOnDestroy: OnDestroyCaster,
-            collectionCheck: true,
-            defaultCapacity: 10,
-            maxSize: 100
+                createFunc: CreateCaster,
+                actionOnGet: OnGetCaster,
+                actionOnRelease: OnReleaseCaster,
+                actionOnDestroy: OnDestroyCaster,
+                collectionCheck: true,
+                defaultCapacity: 10,
+                maxSize: 100
             );
+        }
+
+        for (int i = 0; i < 5; i++)
+        {
+            var caster = CasterPool.Get();
+            CasterPool.Release(caster);
         }
     }
 
+    //// 提供一个安全的访问入口，如果池子没创建，就在获取时创建
+    //public ObjectPool<GameObject> GetPool()
+    //{
+    //    if (ParentObject == null)
+    //    {
+    //        ParentObject = new GameObject("CasterManager");
+    //    }
+    //    if (CasterPool == null)
+    //    {
+    //        CasterPool = new ObjectPool<GameObject>(
+    //            createFunc: CreateCaster,
+    //            actionOnGet: OnGetCaster,
+    //            actionOnRelease: OnReleaseCaster,
+    //            actionOnDestroy: OnDestroyCaster,
+    //            collectionCheck: true,
+    //            defaultCapacity: 10,
+    //            maxSize: 100
+    //        );
+    //    }
+    //    return CasterPool;
+    //}
+
     private GameObject CreateCaster()
     {
-        if(ParentObject == null)
-        {
-            ParentObject = new GameObject("CasterManager");
-        }
-        if (CasterPool == null)
-        {
-            CasterPool = new ObjectPool<GameObject>(
-            createFunc: CreateCaster,
-            actionOnGet: OnGetCaster,
-            actionOnRelease: OnReleaseCaster,
-            actionOnDestroy: OnDestroyCaster,
-            collectionCheck: true,
-            defaultCapacity: 10,
-            maxSize: 100
-            );
-        }
         var caster = Instantiate(casterPerfab, ParentObject.transform);
         return caster;
     }
@@ -99,9 +99,10 @@ public class CasterManager : MonoBehaviour
     private void SceneOver()
     {
         if (CasterPool != null)
-        {
+        {    
             CasterPool.Clear();
-            CasterPool = null;
+            CasterPool.Dispose();
+            CasterPool = null; 
         }
         if(ParentObject != null)
         {

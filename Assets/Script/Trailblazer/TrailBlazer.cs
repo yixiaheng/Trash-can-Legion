@@ -4,6 +4,7 @@ using UnityEngine.Pool;
 
 public enum ZombieState
 {
+    Spawning, 
     Walking,
     Attacking,
     Dying
@@ -29,7 +30,7 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
     [HideInInspector]
     public IInjured targetPlant;
 
-    protected ZombieState currentState;
+    public ZombieState currentState;
 
     public int rowIndex { set; get; }
     protected virtual void Awake()
@@ -41,7 +42,7 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
 
     protected virtual void Start()
     {
-        currentState = ZombieState.Walking;
+        //currentState = ZombieState.Spawning;
         //anim.enabled = false;
     }
 
@@ -49,6 +50,9 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
     {
         switch (currentState)
         {
+            case ZombieState.Spawning:
+                // 在生成状态下不执行任何操作
+                break;
             case ZombieState.Walking:
                 WalkingUpdate();
                 break;
@@ -67,7 +71,7 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
         anim = GetComponent<Animator>();
         coll = GetComponent<Collider2D>();
         coll.enabled = true;
-        currentState = ZombieState.Walking;
+        currentState = ZombieState.Spawning;
         isDead = false;
         anim.SetBool("Attack", false);
         anim.SetBool("Dead", false);
@@ -139,6 +143,7 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
 
     private void OnTriggerStay2D(Collider2D collision)
     {
+        if (currentState == ZombieState.Spawning) return; // 如果还在生成中，则不进行碰撞检测
         if (currentState == ZombieState.Attacking) return;
 
         if (collision.gameObject.CompareTag("Plant"))
@@ -154,8 +159,10 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
         }
     }
 
-   
-   
+    public void BePlaced()
+    {
+        currentState = ZombieState.Walking;
+    }
 
     public void PerformAttack(IInjured target)
     {

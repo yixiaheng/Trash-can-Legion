@@ -2,6 +2,8 @@
 
 public class Caster : MonoBehaviour, IAttack
 {
+    public VoidEventSO SceneOverEventSO;
+
     [SerializeField]
     private float damage;
 
@@ -21,16 +23,30 @@ public class Caster : MonoBehaviour, IAttack
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
     }
-
+    private void OnEnable()
+    {
+        
+    }
+    private void OnDisable()
+    {
+        
+    }
     public void SetStart()
     {
+        if (rb == null)
+            rb = GetComponent<Rigidbody2D>();
+        if (anim == null)
+            anim = GetComponent<Animator>();
+
         hadAttack = false;
         anim.SetBool("attack", false);
+        rb.linearVelocity = new Vector3(velocity, 0, 0); // Activate movement on reuse
     }
 
     private void Start()
     {
-        rb.linearVelocity = new Vector3(velocity, 0, 0);
+        // Movement is already managed by SetStart upon pool retrieval/initialization.
+        // Using Start may conflict with SetStart from the ObjectPool if called out of order.
     }
 
     private void Update()

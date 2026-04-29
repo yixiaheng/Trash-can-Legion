@@ -236,14 +236,17 @@ public class Card : MonoBehaviour
                 switch (perfabType)
                 {
                     case PerfabType.TB:
+                        var TBComp = @object.GetComponent<TrailBlazer>();
                         TBModeManager.instance.Image.SetActive(true);
+                        
+                        
                         break;
                     case PerfabType.Plant:
-                        var object_Comp = @object.GetComponent<Plant>();
-                        if (object_Comp != null)
+                        var plantComp = @object.GetComponent<Plant>();
+                        if (plantComp != null)
                         {
-                            object_Comp.card = this;
-                            object_Comp.SetStart();
+                            plantComp.card = this;
+                            plantComp.SetStart();
                         }
                         else
                         {
