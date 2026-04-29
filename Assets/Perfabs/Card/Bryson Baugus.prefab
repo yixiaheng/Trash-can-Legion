@@ -484,7 +484,7 @@ MonoBehaviour:
   cooling: 7
   joinCooling: 1
   needXQ: 50
-  health: 400
+  health: 450
   coolingImage: {fileID: 2074834831255019266}
   ListNumber: 0
   coolingTimer: 0

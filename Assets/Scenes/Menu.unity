@@ -4175,6 +4175,7 @@ GameObject:
   - component: {fileID: 390961770}
   - component: {fileID: 390961772}
   - component: {fileID: 390961771}
+  - component: {fileID: 390961773}
   m_Layer: 5
   m_Name: PlantCardColumn
   m_TagString: Untagged
@@ -4237,6 +4238,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TaskBar
   cardList: {fileID: 0}
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
+--- !u!225 &390961773
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390961769}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &402511272
 GameObject:
   m_ObjectHideFlags: 0
@@ -6701,7 +6714,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 613473220}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -8310,7 +8323,7 @@ MonoBehaviour:
   GamePlayEventSO: {fileID: 11400000, guid: 6b6099e48bdc66a44ab2551fa1f30967, type: 2}
   MenuSceneLoadEventSO: {fileID: 11400000, guid: 4d19319367c2f9f46be61bb1a0163652, type: 2}
   GameReadyOverEventSO: {fileID: 11400000, guid: 904c1400c85d5e848b41d29bb78cfce3, type: 2}
-  CardLibrary: {fileID: 2024849920}
+  LibraryGroup: {fileID: 2024849924}
   canvasGroup: {fileID: 0}
 --- !u!225 &752479135
 CanvasGroup:
@@ -8320,7 +8333,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 752479129}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -14026,7 +14039,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6a8d77ec9eb2c142bc326b05ebd637f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChange
-  Modes: 000000000000000001000000000000000000000000000000
+  Modes: 000000000000000001000000000000000100000000000000
   currentMode: 0
   loadingPanel: {fileID: 1322712438}
   LoadingAnim: {fileID: 1322712439}
@@ -14040,7 +14053,6 @@ MonoBehaviour:
   GameProcessText: {fileID: 995133228}
   GameProcessScene: Game_1
   restartLevel: 0
-  GameProcessLevel: 1
   currentlevel: 0
 --- !u!4 &1425615227
 Transform:
@@ -17688,6 +17700,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1b9ea2166bb41842bb5392856c5286e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuCanvas
+  GameProcessText: {fileID: 995133228}
   MenuSceneLoadEventSO: {fileID: 11400000, guid: 4d19319367c2f9f46be61bb1a0163652, type: 2}
   CustomsChoosd: {fileID: 742518430}
   Settings: {fileID: 1057772984}
@@ -19772,6 +19785,7 @@ GameObject:
   - component: {fileID: 2024849921}
   - component: {fileID: 2024849923}
   - component: {fileID: 2024849922}
+  - component: {fileID: 2024849924}
   m_Layer: 5
   m_Name: CardLibrary
   m_TagString: Untagged
@@ -19851,6 +19865,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardLibrary
   GameSceneLoadEventSO: {fileID: 11400000, guid: a7a33d821e9d0934399ef63ba33e57aa, type: 2}
+--- !u!225 &2024849924
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024849920}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2038644775
 GameObject:
   m_ObjectHideFlags: 0
@@ -21424,6 +21450,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1671622506}
     m_Modifications:
+    - target: {fileID: 424050135124274275, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
+      propertyPath: GameWinEventSO
+      value: 
+      objectReference: {fileID: 11400000, guid: d1b8a2ca2954e7448bb778886f90a06d, type: 2}
+    - target: {fileID: 424050135124274275, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
+      propertyPath: GameOverEventSO
+      value: 
+      objectReference: {fileID: 11400000, guid: ac801ff69a34e72478767f01406c2f64, type: 2}
     - target: {fileID: 424050135124274275, guid: d28e609f48b2ff9428630a6e5482c9cc, type: 3}
       propertyPath: GamePlayEventSO
       value: 

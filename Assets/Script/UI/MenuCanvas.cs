@@ -2,8 +2,13 @@
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine.UI;
+using TMPro;
 public class MenuCanvas : MonoBehaviour
 {
+    public static MenuCanvas instance;
+
+    public TextMeshProUGUI GameProcessText;
+
     public VoidEventSO MenuSceneLoadEventSO;
 
     public GameObject CustomsChoosd;
@@ -22,7 +27,14 @@ public class MenuCanvas : MonoBehaviour
     private int buttonNum;
     private void Awake()
     {
-       
+        if(instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
     private void Start()
     {

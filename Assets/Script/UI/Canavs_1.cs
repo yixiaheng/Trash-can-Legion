@@ -12,7 +12,7 @@ public class Canavs_1 : MonoBehaviour
     [Header("广播")]
     public VoidEventSO GameReadyOverEventSO;
 
-    public GameObject CardLibrary;
+    public CanvasGroup LibraryGroup;
 
     [HideInInspector]
     public CanvasGroup canvasGroup;
@@ -44,7 +44,11 @@ public class Canavs_1 : MonoBehaviour
             case Game_Mode.NormalGame:
 
                 canvasGroup.alpha = 1;
-                CardLibrary.SetActive(false); //隐藏卡牌库界面
+                LibraryGroup.alpha = 0;
+
+                LibraryGroup.interactable = false;
+                LibraryGroup.blocksRaycasts = false;
+
                 canvasGroup.interactable = false; //禁止交互
                 canvasGroup.blocksRaycasts = false;
 
@@ -52,7 +56,11 @@ public class Canavs_1 : MonoBehaviour
             case Game_Mode.TrailBlazerGame:
 
                 canvasGroup.alpha = 0;
-                CardLibrary.SetActive(false); //隐藏卡牌库界面
+                LibraryGroup.alpha = 0;
+
+                LibraryGroup.interactable = false;
+                LibraryGroup.blocksRaycasts = false;
+
                 canvasGroup.interactable = false; //禁止交互
                 canvasGroup.blocksRaycasts = false;
                 
@@ -65,12 +73,18 @@ public class Canavs_1 : MonoBehaviour
         switch (SceneChange.instance.currentMode)
         {
             case Game_Mode.NormalGame:
-                CardLibrary.SetActive(true); //显示卡牌库界面
+                LibraryGroup.alpha = 1;
+                LibraryGroup.interactable = true;
+                LibraryGroup.blocksRaycasts = true;
+
                 canvasGroup.interactable = true; //允许交互
                 canvasGroup.blocksRaycasts = true;
                 break;
             case Game_Mode.TrailBlazerGame:
-                CardLibrary.SetActive(false); //隐藏卡牌库界面
+                LibraryGroup.alpha = 0;
+                LibraryGroup.interactable = false;
+                LibraryGroup.blocksRaycasts = false;
+
                 canvasGroup.interactable = false; //禁止交互
                 canvasGroup.blocksRaycasts = false;
                 break;
@@ -81,8 +95,11 @@ public class Canavs_1 : MonoBehaviour
         switch (SceneChange.instance.currentMode)
         {
             case Game_Mode.NormalGame:
-                CardLibrary.SetActive(false); //显示卡牌库界面
-                canvasGroup.interactable = false; //允许交互
+                LibraryGroup.alpha = 0;
+                LibraryGroup.interactable = false;
+                LibraryGroup.blocksRaycasts = false;
+
+                canvasGroup.interactable = false; 
                 canvasGroup.blocksRaycasts = false;
                 GameReadyOverEventSO.RaiseEvent(); //广播游戏准备完成事件
                 break;

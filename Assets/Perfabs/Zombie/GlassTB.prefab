@@ -454,11 +454,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0feb353feacc4e42aaf4c098fe456f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GlassTB
-  MaxHealth: 150
+  MaxHealth: 175
   health: 100
   attackInterval: 1
   moveSpeed: 0.75
   attackDamage: 20
+  currentState: 0
   glassesBreakHpPercent: 0.5
 --- !u!4 &4292743195833980695 stripped
 Transform:

@@ -67,6 +67,7 @@ public class CameraManager : MonoBehaviour
         canvas_1.GetComponent<CanvasGroup>().interactable = false; //禁止交互
         canvas_2.GetComponent<CanvasGroup>().interactable = false; //禁止交互
         MyCamera.transform.DOMoveX(End_x, 3f)
+            .SetLink(MyCamera.gameObject)
             .OnStart(() => { Debug.Log("相机开始移动"); })
             .SetUpdate(true)
             .SetEase(Ease.InOutQuad)
@@ -89,6 +90,7 @@ public class CameraManager : MonoBehaviour
         canvas_1.GetComponent<CanvasGroup>().interactable = false; //禁止交互
         canvas_2.GetComponent<CanvasGroup>().interactable = false; //禁止交互
         MyCamera.transform.DOMoveX(-3.0f, 3f)
+            .SetLink(MyCamera.gameObject)
             .OnStart(() => { Debug.Log("相机开始移动"); })
             .SetUpdate(true)
             .SetEase(Ease.InOutQuad)

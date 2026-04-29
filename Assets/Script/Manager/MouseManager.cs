@@ -217,6 +217,7 @@ public class MouseManager : MonoBehaviour
                     // store indices consistent with arr[y, x]
                     object_Comp.rowIndex = y;
                 }
+                TBManager.instance.TBNumber++;
                 TBModeManager.instance.Image.SetActive(false);
                 @object = null;
 

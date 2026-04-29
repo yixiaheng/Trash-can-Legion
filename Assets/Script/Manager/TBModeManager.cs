@@ -12,12 +12,23 @@ public class TBModeManager : MonoBehaviour
     public TextMeshProUGUI XQText;
     public GameObject Image;
 
+    public int placedPlants; // 场上已放置的植物数量
+
     private Sequence _seq;
     private EventSystem _es;
     private int _token; // 防止重复启动导致串号
 
     [Range(200,1000)]
     public int StartXQ;
+
+    [Header("TBMode胜利条件")]
+    public int xqWinThreshold = 50; // TBMode胜利的星琼阈值
+
+    [Header("游戏进程广播")]
+    public VoidEventSO GameWinEvent;
+    public VoidEventSO GameOverEvent;
+
+    private bool isPlaying = false;
 
     public void Awake()
     {
@@ -35,7 +46,7 @@ public class TBModeManager : MonoBehaviour
         Image.SetActive(false);
 
         _es = EventSystem.current;
-        Debug.Log($"[TB] Start: EventSystem.current = {(_es ? _es.name : "NULL")}");
+        //Debug.Log($"[TB] Start: EventSystem.current = {(_es ? _es.name : "NULL")}");
 
         if (_es != null) _es.enabled = false;
 
@@ -59,30 +70,30 @@ public class TBModeManager : MonoBehaviour
 
         _seq.OnKill(() =>
         {
-            Debug.LogError($"[TB] (token={t}) Sequence 被 Kill！" +
-                           $" TMP.active={SafeActive(CountDown)}" +
-                           $" ES.current={(EventSystem.current ? EventSystem.current.name : "NULL")}");
+            //Debug.LogError($"[TB] (token={t}) Sequence 被 Kill！" +
+                           //$" TMP.active={SafeActive(CountDown)}" +
+                           //$" ES.current={(EventSystem.current ? EventSystem.current.name : "NULL")}");
         });
 
         _seq.OnComplete(() =>
         {
-            Debug.Log($"[TB] (token={t}) Sequence Complete");
+            //Debug.Log($"[TB] (token={t}) Sequence Complete");
         });
 
         // Step 3
         _seq.AppendCallback(() => StepLog(t, "Show 3"));
         _seq.AppendCallback(() => SetNumber("3"));
-        _seq.Append(CountDown.DOFade(0f, 0.9f).OnKill(() => Debug.LogError($"[TB] (token={t}) Fade(3) 被 Kill")));
+        _seq.Append(CountDown.DOFade(0f, 0.9f));
 
         // Step 2
         _seq.AppendCallback(() => StepLog(t, "Show 2"));
         _seq.AppendCallback(() => SetNumber("2"));
-        _seq.Append(CountDown.DOFade(0f, 0.7f).OnKill(() => Debug.LogError($"[TB] (token={t}) Fade(2) 被 Kill")));
+        _seq.Append(CountDown.DOFade(0f, 0.7f));
 
         // Step 1
         _seq.AppendCallback(() => StepLog(t, "Show 1"));
         _seq.AppendCallback(() => SetNumber("1"));
-        _seq.Append(CountDown.DOFade(0f, 0.5f).OnKill(() => Debug.LogError($"[TB] (token={t}) Fade(1) 被 Kill")));
+        _seq.Append(CountDown.DOFade(0f, 0.5f));
 
         // End
         _seq.AppendCallback(() =>
@@ -107,6 +118,8 @@ public class TBModeManager : MonoBehaviour
             }
 
             StartPlayGame();
+            Debug.Log("游戏开始");
+            
         });
     }
 
@@ -139,7 +152,63 @@ public class TBModeManager : MonoBehaviour
     {
         Debug.Log("[TB] StartPlayGame() RaiseEvent");
         GamePlayEventSO.RaiseEvent();
+        isPlaying = true;
     }
+
+    private void Update()
+    {
+        if (!isPlaying) return;
+
+        // TBMode 胜利/失败条件
+        CheckWinCondition();
+    }
+
+    private void CheckWinCondition()
+    {
+        placedPlants = 0;
+        foreach (var plant in FindObjectsByType<Plant>(FindObjectsSortMode.None))
+        {
+            if (plant.isPlaced)
+            {
+                placedPlants++;
+            }
+        }
+
+        // 胜利条件: 场上已放置的植物为0
+        // 增加一个小的延迟，防止开局秒胜
+        if (placedPlants == 0 && Time.timeSinceLevelLoad > 5f) 
+        {
+            Win();
+            return; 
+        }
+
+        // 失败条件: 星琼不足，场上无僵尸，但仍有植物（陷入僵局）
+        if (XingQiongManager.Instance.xingQiong < xqWinThreshold && TBManager.instance.TBNumber == 0 && placedPlants > 0)
+        {
+            Lose();
+        }
+    }
+
+
+
+    private void Win()
+    {
+        if (!isPlaying) return;
+        GameWinEvent.RaiseEvent();
+        Debug.Log("游戏胜利 [TBMode]");
+        isPlaying = false;
+        Time.timeScale = 0f; //暂停游戏
+    }
+
+    private void Lose()
+    {
+        if (!isPlaying) return;
+        Debug.Log("游戏结束 [TBMode]");
+        Time.timeScale = 0f; //暂停游戏
+        GameOverEvent.RaiseEvent();
+        isPlaying = false;
+    }
+
 
     private void OnDestroy()
     {

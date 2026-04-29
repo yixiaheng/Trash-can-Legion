@@ -1316,15 +1316,9 @@ MonoBehaviour:
   - cardID: 0
     worldPosition: {x: -14.85, y: 6.66, z: 0}
   - cardID: 0
-    worldPosition: {x: -14.85, y: 3.14, z: 0}
-  - cardID: 0
-    worldPosition: {x: -14.85, y: -0.01, z: 0}
-  - cardID: 0
-    worldPosition: {x: -14.85, y: -3.61, z: 0}
-  - cardID: 0
-    worldPosition: {x: -14.85, y: -6.32, z: 0}
+    worldPosition: {x: -14.85, y: 3.37, z: 0}
   - cardID: 1
-    worldPosition: {x: -11.6, y: -6.32, z: 0}
+    worldPosition: {x: -12, y: -3.93, z: 0}
 --- !u!4 &445975397
 Transform:
   m_ObjectHideFlags: 0
@@ -4907,7 +4901,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c255b7639a614144d82a3cd0eb0852f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
-  gameTime: 90
+  gameTime: 60
   tbSpawnEventSO: {fileID: 11400000, guid: 498c542985e1d1444b205e76fac7eea2, type: 2}
   GameStartEventSO: {fileID: 11400000, guid: a47b68f40d1aa944d9ff17cc33404897, type: 2}
   GameWinEvent: {fileID: 11400000, guid: d1b8a2ca2954e7448bb778886f90a06d, type: 2}
@@ -4918,35 +4912,43 @@ MonoBehaviour:
   - tBSpawn:
       pair:
         type: 0
-        TBPrefab: {fileID: 3124085155256569716, guid: c7c0cec09c1026f41bb1a8374e10c2b4, type: 3}
-      num: 7
+        TBPrefab: {fileID: 3124085155256569716, guid: fc5357453a2ba974a906226805337398, type: 3}
+      num: 3
+      isRandomSpawn: 0
+      interval: 5
+    timeTrigger: 3
+  - tBSpawn:
+      pair:
+        type: 0
+        TBPrefab: {fileID: 3124085155256569716, guid: fc5357453a2ba974a906226805337398, type: 3}
+      num: 2
+      isRandomSpawn: 1
+      interval: 0
+    timeTrigger: 25
+  - tBSpawn:
+      pair:
+        type: 0
+        TBPrefab: {fileID: 3124085155256569716, guid: fc5357453a2ba974a906226805337398, type: 3}
+      num: 1
       isRandomSpawn: 0
       interval: 10
-    timeTrigger: 0
-  - tBSpawn:
-      pair:
-        type: 0
-        TBPrefab: {fileID: 3124085155256569716, guid: 0829596316c96e54eac1362f0b436f2b, type: 3}
-      num: 3
-      isRandomSpawn: 1
-      interval: 4
-    timeTrigger: 0
+    timeTrigger: 35
   - tBSpawn:
       pair:
         type: 0
         TBPrefab: {fileID: 3124085155256569716, guid: fc5357453a2ba974a906226805337398, type: 3}
       num: 3
       isRandomSpawn: 1
-      interval: 8
-    timeTrigger: 50
+      interval: 0.1
+    timeTrigger: 35
   - tBSpawn:
       pair:
         type: 0
         TBPrefab: {fileID: 3124085155256569716, guid: fc5357453a2ba974a906226805337398, type: 3}
-      num: 4
+      num: 3
       isRandomSpawn: 1
-      interval: 1
-    timeTrigger: 80
+      interval: 0.1
+    timeTrigger: 55
   currentTime: 0
 --- !u!1 &2077874470
 GameObject:

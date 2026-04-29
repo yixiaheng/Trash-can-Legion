@@ -112,20 +112,25 @@ public class TrailBlazer : MonoBehaviour , IAttack, IInjured, Row
         health -= damage;
         if (health <= 0)
         {
-            Debug.Log("Zombie died");
-            isDead = true;
-            currentState = ZombieState.Dying;
-            // 可以在这里触发死亡动画和销毁逻辑
-            coll.enabled = false;
-            anim.SetBool("Dead", true);
-
-
-            StartCoroutine(ReleaseTB());
-
+            Die();
             return true;
         }
 
         return false;
+    }
+
+    public void Die()
+    {
+        Debug.Log("Zombie died");
+        isDead = true;
+        currentState = ZombieState.Dying;
+        // 可以在这里触发死亡动画和销毁逻辑
+        coll.enabled = false;
+        anim.SetBool("Dead", true);
+
+
+        StartCoroutine(ReleaseTB());
+
     }
 
     protected IEnumerator ReleaseTB()

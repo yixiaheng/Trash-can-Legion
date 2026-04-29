@@ -40,7 +40,7 @@ public class SceneChange : MonoBehaviour
     public TextMeshProUGUI GameProcessText;//数字显示
     public string GameProcessScene;//游戏进度场景名称，例如 "Game_5"
     public bool restartLevel;//重置关卡进度
-    public int GameProcessLevel;//当前关卡进度，例如 5
+    private int GameProcessLevel;//当前关卡进度，例如 5
     [HideInInspector]
     public int currentlevel;
 
@@ -62,13 +62,17 @@ public class SceneChange : MonoBehaviour
             Destroy(gameObject);
         }
 
+        
+    }
+    private void Start()
+    {
         OnSceneChanged(); //根据当前场景的不同，切换UI界面
 
         //当前关卡进度场景名称
         GameProcessLevel = DataManager.instance.Load();
         GameProcessScene = "Game_" + GameProcessLevel;
 
-        GameProcessText.text =  GameProcessLevel.ToString();
+        GameProcessText.text = GameProcessLevel.ToString();
     }
 
     private void OnValidate()
@@ -111,6 +115,7 @@ public class SceneChange : MonoBehaviour
         loadingPanel.SetActive(true);
         LoadingAnim.SetTrigger("SceneLoading"); //播放加载动画
 
+        DG.Tweening.DOTween.KillAll();
         SceneOverEventSO.RaiseEvent(); //广播场景结束事件   
 
         yield return new WaitForSecondsRealtime(0.1f);
@@ -150,7 +155,12 @@ public class SceneChange : MonoBehaviour
     {
         if (currentScene == "Menu")
         {
-            MenuSceneLoadEventSO.RaiseEvent(); //广播菜单场景加载事件    
+            MenuSceneLoadEventSO.RaiseEvent(); //广播菜单场景加载事件
+                                               
+            GameProcessText = MenuCanvas.instance.GameProcessText;
+            GameProcessLevel = DataManager.instance.Load();
+            GameProcessScene = "Game_" + GameProcessLevel;
+            GameProcessText.text = GameProcessLevel.ToString();
             Debug.Log("进入菜单场景，开始");
         }
         else if(currentScene.StartsWith("Game_"))

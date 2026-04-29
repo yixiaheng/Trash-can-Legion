@@ -715,11 +715,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31d45a6cebe4a304fbd5f8a87e30010f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BucketLidTB
-  MaxHealth: 100
+  MaxHealth: 125
   health: 0
   attackInterval: 1
   moveSpeed: 1
   attackDamage: 10
+  currentState: 0
   currentLidHp: 0
   LidHealth: 200
   LidBreakHealth: 100

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 public class TimeManager : MonoBehaviour
@@ -25,6 +25,8 @@ public class TimeManager : MonoBehaviour
 
     [HideInInspector]
     public float currentTime;
+
+
 
 
     private void Awake()
@@ -70,13 +72,16 @@ public class TimeManager : MonoBehaviour
 
         CheckTimeNode();
 
-        if(currentTime >= gameTime && TBManager.instance.TBNumber == 0)
+        if (SceneChange.instance.currentMode == Game_Mode.NormalGame)
         {
-            //游戏胜利
-            GameWinEvent.RaiseEvent();
-            Debug.Log("游戏胜利");
-            isPlaying = false;
-            Time.timeScale = 0f; //暂停游戏
+            if (currentTime >= gameTime && TBManager.instance.TBNumber == 0)
+            {
+                //游戏胜利
+                GameWinEvent.RaiseEvent();
+                Debug.Log("游戏胜利");
+                isPlaying = false;
+                Time.timeScale = 0f; //暂停游戏
+            }
         }
     }
 
@@ -93,6 +98,9 @@ public class TimeManager : MonoBehaviour
             }
         }
     }
+
+
+
     private void GameStartPlay()
     {
         currentTime = 0f;

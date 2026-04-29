@@ -75,11 +75,16 @@ public class TBManager : MonoBehaviour
     }
     private void LineCheck()
     {
+        
+
         RaycastHit2D hit = Physics2D.Linecast(TrailBlazer_Win_1, TrailBlazer_Win_2, ParentMask);
         if (hit == true)
         {
             if (hit.transform.tag == "Trailblazer")
             {
+                hit.transform.GetComponent<TrailBlazer>().Die();
+
+                if (SceneChange.instance.currentMode != Game_Mode.NormalGame) return;
                 Debug.Log("游戏结束");
                 Time.timeScale = 0f; //暂停游戏
                 GameOverEvent.RaiseEvent();

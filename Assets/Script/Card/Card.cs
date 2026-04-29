@@ -202,7 +202,7 @@ public class Card : MonoBehaviour
 
     public void OnMouseDown()
     {
-        if(gameState == GameState.Start)
+        if (gameState == GameState.Start)
         {
             if(!isChoosed)
             {

@@ -763,11 +763,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dac6769f322baa943a28c7fa226d48c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrailBlazer
-  MaxHealth: 100
+  MaxHealth: 125
   health: 200
   attackInterval: 1
   moveSpeed: 0.7
   attackDamage: 20
+  currentState: 0
 --- !u!70 &884342816387833860
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

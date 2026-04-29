@@ -10,7 +10,8 @@ public class CasterManager : MonoBehaviour
 
     [Header("监听")]
     public VoidEventSO GamePlayEventSO;
-    public VoidEventSO SceneOverEventSO;
+    public VoidEventSO GameOverEventSO;
+    public VoidEventSO GameWinEventSO;
 
     [HideInInspector]
     public ObjectPool<GameObject> CasterPool;
@@ -20,12 +21,14 @@ public class CasterManager : MonoBehaviour
     private void OnEnable()
     {
         GamePlayEventSO.OnEventRaised += CreatePool;
-        SceneOverEventSO.OnEventRaised += SceneOver;
+        GameOverEventSO.OnEventRaised += GameOverWin;
+        GameWinEventSO.OnEventRaised += GameOverWin;
     }
     private void OnDisable()
     {
         GamePlayEventSO.OnEventRaised -= CreatePool;
-        SceneOverEventSO.OnEventRaised -= SceneOver;
+        GameOverEventSO.OnEventRaised -= GameOverWin;
+        GameWinEventSO.OnEventRaised -= GameOverWin;
     }
 
     private void CreatePool()
@@ -83,11 +86,13 @@ public class CasterManager : MonoBehaviour
     }
     private void OnGetCaster(GameObject caster)
     {
+        if (caster == null) return;
         caster.SetActive(true);
         caster.GetComponent<Caster>().manager = this;
     }
     private void OnReleaseCaster(GameObject caster)
     {
+        if(caster == null) return;
         caster.SetActive(false);
     }
 
@@ -96,7 +101,7 @@ public class CasterManager : MonoBehaviour
         Destroy(caster);
     }
 
-    private void SceneOver()
+    private void GameOverWin()
     {
         if (CasterPool != null)
         {    

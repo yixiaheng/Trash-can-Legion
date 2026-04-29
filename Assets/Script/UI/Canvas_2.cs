@@ -57,7 +57,7 @@ public class Canvas_2 : MonoBehaviour
 
                 break;
             case Game_Mode.TrailBlazerGame:
-                
+                slider.SetActive(false);
                 break;
         }
 
@@ -89,10 +89,23 @@ public class Canvas_2 : MonoBehaviour
     }
     public void GamePlay()
     {
-        gameMenuInference.SetActive(false); //开始游戏时隐藏游戏菜单
-        slider.SetActive(true); //显示游戏进度条
-        canvasGroup.interactable = true; //允许交互
-        canvasGroup.blocksRaycasts = true;
+        switch (SceneChange.instance.currentMode)
+        {
+            case Game_Mode.NormalGame:
+                gameMenuInference.SetActive(false); //开始游戏时隐藏游戏菜单
+                slider.SetActive(true); //显示游戏进度条
+                canvasGroup.interactable = true; //允许交互
+                canvasGroup.blocksRaycasts = true;
+                break;
+            case Game_Mode.TrailBlazerGame:
+                gameMenuInference.SetActive(false); //开始游戏时隐藏游戏菜单
+                slider.SetActive(false); //显示游戏进度条
+                canvasGroup.interactable = true; //允许交互
+                canvasGroup.blocksRaycasts = true;
+                break;
+        }
+
+        
     }
     public void MenuSceneLoad()
     {

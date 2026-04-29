@@ -425,7 +425,7 @@ MonoBehaviour:
   startPlay: 0
   attackColl: {fileID: 6139982924904878429}
   specialEffects: {fileID: 6339621491299253877}
-  attackDamage: 200
+  attackDamage: 250
   AttackAudio_1: {fileID: -2200980405520207701}
   AttackAudio_2: {fileID: -1199791343073429828}
 --- !u!95 &1471271516167661750
